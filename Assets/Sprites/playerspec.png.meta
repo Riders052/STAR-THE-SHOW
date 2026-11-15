@@ -85,7 +85,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -229,12 +229,12 @@ TextureImporter:
       name: playerspec_0
       rect:
         serializedVersion: 2
-        x: 6
+        x: 0
         y: 0
-        width: 30
-        height: 35
+        width: 42
+        height: 42
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -251,12 +251,12 @@ TextureImporter:
       name: playerspec_1
       rect:
         serializedVersion: 2
-        x: 47
+        x: 42
         y: 0
-        width: 32
-        height: 36
+        width: 42
+        height: 42
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -273,12 +273,12 @@ TextureImporter:
       name: playerspec_2
       rect:
         serializedVersion: 2
-        x: 87
+        x: 84
         y: 0
-        width: 36
-        height: 38
+        width: 42
+        height: 42
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -295,12 +295,12 @@ TextureImporter:
       name: playerspec_3
       rect:
         serializedVersion: 2
-        x: 128
+        x: 126
         y: 0
-        width: 38
-        height: 40
+        width: 42
+        height: 42
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -322,7 +322,7 @@ TextureImporter:
         width: 42
         height: 42
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -339,12 +339,12 @@ TextureImporter:
       name: playerspec_5
       rect:
         serializedVersion: 2
-        x: 209
+        x: 210
         y: 0
-        width: 103
+        width: 42
         height: 42
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -361,12 +361,12 @@ TextureImporter:
       name: playerspec_6
       rect:
         serializedVersion: 2
-        x: 216
+        x: 252
         y: 0
-        width: 30
-        height: 35
+        width: 42
+        height: 42
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -383,12 +383,12 @@ TextureImporter:
       name: playerspec_7
       rect:
         serializedVersion: 2
-        x: 258
+        x: 294
         y: 0
-        width: 30
-        height: 35
+        width: 42
+        height: 42
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -405,12 +405,12 @@ TextureImporter:
       name: playerspec_8
       rect:
         serializedVersion: 2
-        x: 300
+        x: 336
         y: 0
-        width: 30
-        height: 35
+        width: 42
+        height: 42
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -427,12 +427,12 @@ TextureImporter:
       name: playerspec_9
       rect:
         serializedVersion: 2
-        x: 318
+        x: 378
         y: 0
-        width: 31
+        width: 42
         height: 42
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -449,12 +449,12 @@ TextureImporter:
       name: playerspec_10
       rect:
         serializedVersion: 2
-        x: 342
+        x: 420
         y: 0
-        width: 30
-        height: 35
+        width: 42
+        height: 42
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -471,12 +471,12 @@ TextureImporter:
       name: playerspec_11
       rect:
         serializedVersion: 2
-        x: 365
+        x: 462
         y: 0
-        width: 20
+        width: 42
         height: 42
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -493,12 +493,12 @@ TextureImporter:
       name: playerspec_12
       rect:
         serializedVersion: 2
-        x: 382
+        x: 504
         y: 0
-        width: 38
-        height: 36
+        width: 42
+        height: 42
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,99 +511,11 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
-    - serializedVersion: 2
-      name: playerspec_13
-      rect:
-        serializedVersion: 2
-        x: 413
-        y: 2
-        width: 9
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 9c576dd81f61f9b40800000000000000
-      internalID: 5449099300864161225
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: playerspec_14
-      rect:
-        serializedVersion: 2
-        x: 420
-        y: 0
-        width: 45
-        height: 35
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 0a4c050c25bd440c0800000000000000
-      internalID: -4592304571550743392
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: playerspec_15
-      rect:
-        serializedVersion: 2
-        x: 468
-        y: 0
-        width: 37
-        height: 35
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 26c912816b0dfee80800000000000000
-      internalID: -8147063720382456734
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: playerspec_16
-      rect:
-        serializedVersion: 2
-        x: 510
-        y: 0
-        width: 30
-        height: 35
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 753b53ee2f5657e10800000000000000
-      internalID: 2194772487465972567
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5bba6930f34c5784788dd92f2c6b8f75
     internalID: 0
     vertices: []
     indices: 
@@ -611,17 +523,15 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":13.0,"y":1.0},"gridSpriteSize":{"x":42.0,"y":42.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       playerspec_0: 2692474397349742038
       playerspec_1: 2952127125534505335
       playerspec_10: -68885404717398276
       playerspec_11: 2791110814254722878
       playerspec_12: 4708177749906478684
-      playerspec_13: 5449099300864161225
-      playerspec_14: -4592304571550743392
-      playerspec_15: -8147063720382456734
-      playerspec_16: 2194772487465972567
       playerspec_2: -3701383403763505284
       playerspec_3: 5328873282281355576
       playerspec_4: -2231933178544551555
