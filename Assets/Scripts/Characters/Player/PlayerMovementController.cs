@@ -1,9 +1,11 @@
 using UnityEngine;
 
 [RequireComponent(typeof(CharacterPhysicsBody))]
+[RequireComponent(typeof(PlayerInputReceiver))]
 public class PlayerMovementController : MonoBehaviour
 {
     CharacterPhysicsBody body;
+    PlayerInputReceiver inputReceiver;
 
     public float moveSpeed;
     public float stoppingDistance;
@@ -13,6 +15,12 @@ public class PlayerMovementController : MonoBehaviour
     void Awake()
     {
         body = GetComponent<CharacterPhysicsBody>();
+        inputReceiver = GetComponent<PlayerInputReceiver>();
+    }
+
+    void Update()
+    {
+        inputReceiver.UpdatePlayerIntent(ref intent);
     }
 
     void FixedUpdate()
@@ -22,7 +30,7 @@ public class PlayerMovementController : MonoBehaviour
 
     public void Control(PlayerIntent intent)
     {
-        Vector2 toMouse = intent.cursorPosition - intent.myPosition;
+        Vector2 toMouse = intent.mousePosition - intent.myPosition;
         
         Vector2 moveVel = toMouse.magnitude > stoppingDistance ? toMouse.normalized * moveSpeed : Vector2.zero;
 
