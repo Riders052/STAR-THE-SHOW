@@ -4,11 +4,7 @@ using System;
 [Serializable]
 public struct VelocityChannel
 {
-    public Vector2 velocity {
-        get => velocity;
-        private set => velocity = Vector2.ClampMagnitude(value, maxMagnitude);
-    }
-    public float maxMagnitude { get; }
+    public Vector2 velocity { get; private set; }
 
     public void AddForce(Vector2 force, float dt = 0.01f, float mass = 1, ForceMode2D forceMode = ForceMode2D.Force)
     {
@@ -62,9 +58,13 @@ public struct VelocityChannel
         SetVelocity(dir.normalized * velocity.magnitude);
     }
 
-    public VelocityChannel(Vector2 velocity, float maxMagnitude=1)
+    public void Clamp(float maxMagnitude)
     {
-        this.maxMagnitude = maxMagnitude;
+        SetVelocity(Vector2.ClampMagnitude(velocity, maxMagnitude));
+    }
+
+    public VelocityChannel(Vector2 velocity)
+    {
         this.velocity = velocity;
     }
 }

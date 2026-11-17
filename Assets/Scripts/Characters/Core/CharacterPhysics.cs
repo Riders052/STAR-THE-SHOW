@@ -17,7 +17,7 @@ public class CharacterPhysics
     public CharacterPhysics(Rigidbody2D rb)
     {
         this.rb = rb;
-        locomotionVelocity = new VelocityChannel(Vector2.zero, 10);
-        knockbackVelocity = new VelocityChannel(Vector2.zero, 10);
+        locomotionVelocity = new VelocityChannel(Vector2.zero);
+        knockbackVelocity = new VelocityChannel(Vector2.zero);
     }
 }
