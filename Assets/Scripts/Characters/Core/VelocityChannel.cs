@@ -57,6 +57,8 @@ public struct VelocityChannel
     public void Redirect(Vector2 dir)
     {
         if(dir == Vector2.zero) return;
+        if (velocity == Vector2.zero) return;
+        
         SetVelocity(dir.normalized * velocity.magnitude);
     }
 
