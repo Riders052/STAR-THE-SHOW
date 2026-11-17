@@ -20,4 +20,15 @@ public class CharacterPhysics
         locomotionVelocity = new VelocityChannel(Vector2.zero);
         knockbackVelocity = new VelocityChannel(Vector2.zero);
     }
+
+    public void SetMovement(Vector2 movement)
+    {
+        locomotionVelocity.SetVelocity(movement);
+    }
+
+    public void CollideAgainstSurface(Vector2 normal, float bounce = 0)
+    {
+        locomotionVelocity.CollideAgainstSurface(normal, bounce);
+        knockbackVelocity.CollideAgainstSurface(normal, bounce);
+    }
 }
