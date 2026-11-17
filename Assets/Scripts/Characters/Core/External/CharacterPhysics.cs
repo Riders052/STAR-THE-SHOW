@@ -7,8 +7,8 @@ public class CharacterPhysics
 
     public Rigidbody2D rb { get; }
 
-    public VelocityChannel locomotionVelocity { get; private set; }
-    public VelocityChannel knockbackVelocity { get; private set; }
+    public VelocityChannel locomotionVelocity;
+    public VelocityChannel knockbackVelocity;
 
     public Vector2 finalVelocity => locomotionVelocity.velocity + knockbackVelocity.velocity;
 

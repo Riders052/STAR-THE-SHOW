@@ -656,8 +656,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 817976c60c16f794284da9d4234aba1d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovementController
-  moveSpeed: 5
-  stoppingDistance: 0.5
+  moveSpeed: 15
+  stoppingDistance: 1
+  stoppingSpeed: 60
 --- !u!50 &1839135533
 Rigidbody2D:
   serializedVersion: 5

@@ -9,6 +9,7 @@ public class PlayerMovementController : MonoBehaviour
 
     public float moveSpeed;
     public float stoppingDistance;
+    public float stoppingSpeed;
 
     public PlayerIntent intent = new PlayerIntent();
 
@@ -32,8 +33,15 @@ public class PlayerMovementController : MonoBehaviour
     {
         Vector2 toMouse = intent.mousePosition - intent.myPosition;
         
-        Vector2 moveVel = toMouse.magnitude > stoppingDistance ? toMouse.normalized * moveSpeed : Vector2.zero;
+        Vector2 moveVel = toMouse.magnitude >= stoppingDistance ? toMouse.normalized * moveSpeed : Vector2.zero;
 
-        body.physics.SetMovement(moveVel);
+        if(moveVel != Vector2.zero)
+        {
+            body.physics.SetMovement(moveVel);
+        }
+        else
+        {
+            body.physics.locomotionVelocity.DecayVelocity(stoppingSpeed * Time.fixedDeltaTime);
+        }
     }
 }
