@@ -21,9 +21,9 @@ public class MainScreen : MonoBehaviour
         settings.onClick.AddListener(OpenSerrings);
         Cursor.SetCursor(cursor, Vector2.zero, CursorMode.ForceSoftware);
 
-        if (ColorUtility.TryParseHtmlString("#f39120", out Color Òolor))
+        if (ColorUtility.TryParseHtmlString("#f39120", out Color —Åolor))
         {
-            settingsColor = Òolor;
+            settingsColor = —Åolor;
         }
     }
 

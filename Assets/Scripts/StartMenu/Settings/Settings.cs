@@ -43,9 +43,9 @@ public class Settings : MonoBehaviour
 
         exit.onClick.AddListener(Exit);
 
-        if (ColorUtility.TryParseHtmlString("#ec4624", out Color Òolor))
+        if (ColorUtility.TryParseHtmlString("#ec4624", out Color —Åolor))
         {
-            mainScreenColor = Òolor;
+            mainScreenColor = —Åolor;
         }
 
         this.gameObject.SetActive(false);
