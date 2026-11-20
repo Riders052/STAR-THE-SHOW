@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.Events;
 
 [DisallowMultipleComponent]
 public class HealthComponent : MonoBehaviour
@@ -9,16 +8,16 @@ public class HealthComponent : MonoBehaviour
 
     public Health Health { get; private set; }
 
-    public UnityEvent OnDamage;
-    public UnityEvent OnDeath;
-    public UnityEvent OnHeal;
+    public EventBus<DamageTakenEvent> DamageEventBus;
+    public EventBus<DeathEvent> DeathEventBus;
+    public EventBus<HealedEvent> HealEventBus;
 
     void Awake()
     {
         Health = new Health(maxHealth, invincibleTimePerDamage);
-        Health.Damaged += _ => OnDamage?.Invoke();
-        Health.Died += () => OnDeath?.Invoke();
-        Health.Healed += _ => OnHeal?.Invoke();
+        Health.Damaged += _ => DamageEventBus?.Raise(new DamageTakenEvent{Health = Health, Damage = _});
+        Health.Died += () => DeathEventBus?.Raise(new DeathEvent{Health = Health});
+        Health.Healed += _ => HealEventBus?.Raise(new HealedEvent { Health = Health, HealAmount = _ });
     }
 
     public void FixedUpdate()
