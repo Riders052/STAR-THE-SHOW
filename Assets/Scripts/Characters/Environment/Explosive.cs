@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class Explosive : Interactable
 {
+    [Header("Explosion settings")]
     public float strength;
     public float falloffDistanceStart;
     public float knockbackRadius;
