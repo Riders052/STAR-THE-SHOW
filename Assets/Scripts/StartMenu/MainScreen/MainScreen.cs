@@ -9,21 +9,23 @@ public class MainScreen : MonoBehaviour
 
     [SerializeField] private Image dark;
 
-    [SerializeField] private Canvas settingsMenu;
+    [SerializeField] private Canvas settingsMenu, startMenu;
 
-    [SerializeField] private GameObject openCloseManager;
+    [SerializeField] private GameObject openCloseManager, scenesLoaderManager;
     [SerializeField] private Texture2D cursor;
 
     private Color settingsColor;
 
     void Start()
     {
+        newGame.onClick.AddListener(NewGame);
         settings.onClick.AddListener(OpenSerrings);
+
         Cursor.SetCursor(cursor, Vector2.zero, CursorMode.ForceSoftware);
 
-        if (ColorUtility.TryParseHtmlString("#f39120", out Color сolor))
+        if (ColorUtility.TryParseHtmlString("#f39120", out Color color))
         {
-            settingsColor = сolor;
+            settingsColor = color;
         }
     }
 
@@ -33,5 +35,9 @@ public class MainScreen : MonoBehaviour
         StartCoroutine(openCloseManager.GetComponent<OpenCloseManager>().Dark(this.gameObject, settingsMenu.gameObject, settingsColor));
     }
 
-    
+    private void NewGame()
+    {
+        scenesLoaderManager.GetComponent<ScenesLoaderManager>().LoadScene(false, "SampleScene");
+        startMenu.gameObject.SetActive(false);
+    }
 }
