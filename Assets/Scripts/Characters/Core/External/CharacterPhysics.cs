@@ -1,6 +1,5 @@
 using UnityEngine;
 using System;
-
 [Serializable]
 public class CharacterPhysics
 {
@@ -19,6 +18,13 @@ public class CharacterPhysics
         this.rb = rb;
         locomotionVelocity = new VelocityChannel(Vector2.zero);
         knockbackVelocity = new VelocityChannel(Vector2.zero);
+    }
+
+    public CharacterPhysics(Rigidbody2D rb, Vector2 locomotion, Vector2 knockback)
+    {
+        this.rb = rb;
+        locomotionVelocity = new VelocityChannel(locomotion);
+        knockbackVelocity = new VelocityChannel(knockback);
     }
 
     public void SetMovement(Vector2 movement)
