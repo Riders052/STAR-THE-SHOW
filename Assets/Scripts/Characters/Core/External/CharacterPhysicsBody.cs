@@ -6,6 +6,7 @@ public class CharacterPhysicsBody : MonoBehaviour
 {
     Rigidbody2D rb;
     public CharacterPhysics physics { get; private set; }
+    public EventBus<KnockbackEvent> KnockbackEventBus;
 
     public float knockbackDecaySpeed;
 

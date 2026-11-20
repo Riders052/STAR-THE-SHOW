@@ -15,9 +15,9 @@ public class HealthComponent : MonoBehaviour
     void Awake()
     {
         Health = new Health(maxHealth, invincibleTimePerDamage);
-        Health.Damaged += _ => DamageEventBus?.Raise(new DamageTakenEvent{Health = Health, Damage = _});
-        Health.Died += () => DeathEventBus?.Raise(new DeathEvent{Health = Health});
-        Health.Healed += _ => HealEventBus?.Raise(new HealedEvent { Health = Health, HealAmount = _ });
+        Health.Damaged += _ => DamageEventBus?.Raise(new DamageTakenEvent(this, _));
+        Health.Died += () => DeathEventBus?.Raise(new DeathEvent(this));
+        Health.Healed += _ => HealEventBus?.Raise(new HealedEvent(this, _));
     }
 
     public void FixedUpdate()
