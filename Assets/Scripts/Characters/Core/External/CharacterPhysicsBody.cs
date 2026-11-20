@@ -17,6 +17,16 @@ public class CharacterPhysicsBody : MonoBehaviour
         physics = new CharacterPhysics(rb);
     }
 
+    void OnEnable()
+    {
+        KnockbackEventBus.Subscribe((_) => { physics.TakeKnockback(_, gameObject.layer); });
+    }
+
+    void OnDisable()
+    {
+        KnockbackEventBus.Unsubscribe((_) => { physics.TakeKnockback(_, gameObject.layer); });
+    }
+
     // Update is called once per frame
     void FixedUpdate()
     {

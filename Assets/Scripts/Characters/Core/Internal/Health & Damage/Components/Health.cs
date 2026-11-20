@@ -13,13 +13,13 @@ public class Health
     public event Action<float> Healed;
     public event Action Died;
 
-    public Health(float max, float iTime)
+    public Health(float max, float invincibleTime)
     {
         if (max <= 0f) throw new ArgumentOutOfRangeException(nameof(max));
         Max = max;
         Current = max;
 
-        InvincibleTimePerDamage = iTime;
+        InvincibleTimePerDamage = invincibleTime;
         CurrInvincibleTime = 0;
     }
 

@@ -31,4 +31,24 @@ public class CharacterPhysics
         locomotionVelocity.CollideAgainstSurface(normal, bounce);
         knockbackVelocity.CollideAgainstSurface(normal, bounce);
     }
+
+    public void TakeKnockback(KnockbackEvent knockbackEvent, int layer)
+    {
+        if((knockbackEvent.affectedLayers.value & (1 << layer)) == 0) return;
+        
+        float distance = Vector2.Distance(rb.position, knockbackEvent.point);
+
+        if (distance > knockbackEvent.knockbackRadius) return;
+
+        Vector2 knockbackDir = rb.position - knockbackEvent.point;
+
+        if (distance < knockbackEvent.falloffDistanceStart)
+        {
+            knockbackVelocity.AddForce(knockbackDir.normalized * knockbackEvent.strength, forceMode: ForceMode2D.Impulse);
+        }
+        else
+        {
+            knockbackVelocity.AddForce(knockbackDir.normalized * knockbackEvent.strength * Mathf.InverseLerp(knockbackEvent.falloffDistanceStart, knockbackEvent.knockbackRadius, distance), forceMode: ForceMode2D.Impulse);
+        }
+    }
 }
