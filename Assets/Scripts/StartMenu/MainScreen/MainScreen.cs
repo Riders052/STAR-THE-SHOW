@@ -21,9 +21,9 @@ public class MainScreen : MonoBehaviour
         settings.onClick.AddListener(OpenSerrings);
         Cursor.SetCursor(cursor, Vector2.zero, CursorMode.ForceSoftware);
 
-        if (ColorUtility.TryParseHtmlString("#f39120", out Color ñolor))
+        if (ColorUtility.TryParseHtmlString("#f39120", out Color color))
         {
-            settingsColor = ñolor;
+            settingsColor = color;
         }
     }
 
@@ -33,5 +33,8 @@ public class MainScreen : MonoBehaviour
         StartCoroutine(openCloseManager.GetComponent<OpenCloseManager>().Dark(this.gameObject, settingsMenu.gameObject, settingsColor));
     }
 
-    
+    private void NewGame()
+    {
+        
+    }
 }
