@@ -32,9 +32,8 @@ public class CharacterPhysics
         knockbackVelocity.CollideAgainstSurface(normal, bounce);
     }
 
-    public void TakeKnockback(KnockbackEvent knockbackEvent, int layer)
+    public void TakeKnockback(KnockbackEvent knockbackEvent)
     {
-        if((knockbackEvent.affectedLayers.value & (1 << layer)) == 0) return;
         
         float distance = Vector2.Distance(rb.position, knockbackEvent.point);
 
