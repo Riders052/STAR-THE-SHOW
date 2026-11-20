@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Explosive : StaticInteractable
+public class Explosive : Interactable
 {
     public float strength;
     public float falloffDistanceStart;

@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.Events;
 
-public class StaticInteractable : MonoBehaviour
+public class Interactable : MonoBehaviour
 {
     [Header("Events on interaction")]
     public UnityEvent<CharacterPhysicsBody> OnInteractionPhysics;
