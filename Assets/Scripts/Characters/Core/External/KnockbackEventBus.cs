@@ -20,5 +20,5 @@ public struct KnockbackEvent
 }
 
 
-[CreateAssetMenu(fileName = "DamageTakenEventBus", menuName = "Game/Characters/Event Buses/Knockback Event Bus")]
+[CreateAssetMenu(fileName = "KnockbackEventBus", menuName = "Game/Characters/Event Buses/Knockback Event Bus")]
 public class KnockbackEventBus : EventBus<KnockbackEvent> { }

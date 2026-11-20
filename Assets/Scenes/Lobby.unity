@@ -1182,7 +1182,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a4aa76f410b60e348921a27d032d7616, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game.Characters.Core::CharacterPhysicsBody
-  knockbackDecaySpeed: 1
+  KnockbackEventBus: {fileID: 11400000, guid: cff53617466faed4fb2258c0c105828a, type: 2}
+  knockbackDecaySpeed: 5
 --- !u!114 &1839135532
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1317,6 +1318,15 @@ MonoBehaviour:
   DamageEventBus: {fileID: 11400000, guid: b402c82f99af11f43a133653674b9b6b, type: 2}
   DeathEventBus: {fileID: 11400000, guid: 4ce3f062ab843314c8c716030dd4be99, type: 2}
   HealEventBus: {fileID: 11400000, guid: 5462454f57f37ae468d4dd2692ddcf64, type: 2}
+  OnTakenDamage:
+    m_PersistentCalls:
+      m_Calls: []
+  OnDeath:
+    m_PersistentCalls:
+      m_Calls: []
+  OnHealed:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &1867800382
 GameObject:
   m_ObjectHideFlags: 0
