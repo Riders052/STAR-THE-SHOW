@@ -1,16 +1,27 @@
+using System;
+using Unity.VectorGraphics;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class ScenesLoaderManager : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public void LoadScene(bool mode, string sceneName) //true - LoadSceneMode.Additive, false - LoadSceneMode.Single
     {
-        
-    }
+        if(mode)
+        {
+            SceneManager.LoadScene(sceneName, LoadSceneMode.Additive);
+            return;
+        }
 
-    // Update is called once per frame
-    void Update()
+        SceneManager.LoadScene(sceneName, LoadSceneMode.Single);
+        return;
+    } 
+
+    public void UploadScene(string sceneName) //true - LoadSceneMode.Additive, false - LoadSceneMode.Single
     {
-        
+        if(SceneManager.GetSceneByName(sceneName).isLoaded)
+        {
+            SceneManager.UnloadSceneAsync(sceneName);
+        }
     }
 }
