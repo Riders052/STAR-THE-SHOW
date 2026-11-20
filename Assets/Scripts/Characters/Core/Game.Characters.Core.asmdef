@@ -1,3 +1,16 @@
 {
-	"name": "Game.Characters.Core"
+    "name": "Game.Characters.Core",
+    "rootNamespace": "",
+    "references": [
+        "GUID:532cb080a189a024dab9c797682ad4b7"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
 }

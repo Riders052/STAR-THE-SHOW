@@ -1,0 +1,17 @@
+{
+    "name": "Game.Characters.Player",
+    "rootNamespace": "",
+    "references": [
+        "GUID:0b1afb27ef02a574abe3c04b6d639bd9",
+        "GUID:75469ad4d38634e559750d17036d5f7c"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

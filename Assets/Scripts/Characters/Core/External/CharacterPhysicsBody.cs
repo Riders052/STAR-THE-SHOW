@@ -6,6 +6,7 @@ public class CharacterPhysicsBody : MonoBehaviour
 {
     Rigidbody2D rb;
     public CharacterPhysics physics { get; private set; }
+    public EventBus<KnockbackEvent> KnockbackEventBus;
 
     public float knockbackDecaySpeed;
 
@@ -14,6 +15,16 @@ public class CharacterPhysicsBody : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         physics = new CharacterPhysics(rb);
+    }
+
+    void OnEnable()
+    {
+        KnockbackEventBus.Subscribe((_) => { if((_.affectedLayers.value & (1 << gameObject.layer)) != 0) physics.TakeKnockback(_); });
+    }
+
+    void OnDisable()
+    {
+        KnockbackEventBus.Unsubscribe((_) => { if ((_.affectedLayers.value & (1 << gameObject.layer)) != 0) physics.TakeKnockback(_); });
     }
 
     // Update is called once per frame

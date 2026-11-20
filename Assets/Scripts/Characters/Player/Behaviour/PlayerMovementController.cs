@@ -9,6 +9,7 @@ public class PlayerMovementController : MonoBehaviour
 
     public float moveSpeed;
     public float stoppingDistance;
+    public float maxSpeedDistance;
     public float stoppingSpeed;
 
     public PlayerIntent intent = new PlayerIntent();
@@ -32,8 +33,8 @@ public class PlayerMovementController : MonoBehaviour
     public void Control(PlayerIntent intent)
     {
         Vector2 toMouse = intent.mousePosition - intent.myPosition;
-        
-        Vector2 moveVel = toMouse.magnitude >= stoppingDistance ? toMouse.normalized * moveSpeed : Vector2.zero;
+
+        Vector2 moveVel = toMouse.magnitude >= stoppingDistance ? toMouse.normalized * moveSpeed * Mathf.InverseLerp(stoppingDistance, maxSpeedDistance, toMouse.magnitude) : Vector2.zero;
 
         if(moveVel != Vector2.zero)
         {
