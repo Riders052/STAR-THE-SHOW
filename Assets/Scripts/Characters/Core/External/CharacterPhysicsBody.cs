@@ -53,4 +53,10 @@ public class CharacterPhysicsBody : MonoBehaviour
 
         physics.CollideAgainstSurface(collNormal);
     }
+
+    void OnDrawGizmosSelected()
+    {
+        GizmosUtilities.DrawArrow(transform.position, transform.position + (Vector3)startingLocomotionVelocity, .25f, 45, Color.green);
+        GizmosUtilities.DrawArrow(transform.position, transform.position + (Vector3)startingKnockbackVelocity, .25f, 45, Color.red);
+    }
 }
