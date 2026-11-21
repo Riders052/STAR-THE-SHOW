@@ -6,6 +6,7 @@ public class BulletSpawner : ScriptableObject
     public virtual IEnumerator SpawnBullets(Transform transform, GameObject Bullet, GameObject WarningImage, MonoBehaviour runner) { yield return null; }
 
     public AnimationCurve warningRotationCurve;
+    public bool seekerBullets;
 
     public IEnumerator SpawnBulletWithWarning(Vector2 position, Vector2 velocity, float warnTime, GameObject Bullet, GameObject WarningImage)
     {

@@ -5,7 +5,9 @@ public class PhaseSpawner : MonoBehaviour
 {
     public BulletSpawner[] spawners;
 
+    public GameObject SeekerBullet;
     public GameObject Bullet, WarningImage;
+    public GameObject Hazard, HazardWarningImage;
 
     public int displayPhaseGizmo;
 
@@ -20,7 +22,7 @@ public class PhaseSpawner : MonoBehaviour
 
         while (true)
         {
-            yield return spawners[phaseIndex].SpawnBullets(transform, Bullet, WarningImage, this);
+            yield return spawners[phaseIndex].SpawnBullets(transform, spawners[phaseIndex] is HazardsSpawner ? Hazard : (spawners[phaseIndex].seekerBullets ? SeekerBullet : Bullet), spawners[phaseIndex] is HazardsSpawner ? HazardWarningImage : WarningImage, this);
             yield return new WaitForSeconds(1);
 
             phaseIndex = (phaseIndex + 1) % spawners.Length;

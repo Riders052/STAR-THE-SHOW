@@ -20,4 +20,6 @@ public class Interactable : MonoBehaviour
 
         OnInteraction?.Invoke();
     }
+
+    public void DestroySelf() => Destroy(gameObject);
 }

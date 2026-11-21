@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "Phase 1", menuName = "Game/Environment/Attacks/Phase 1")]
+[CreateAssetMenu(fileName = "Walls attack", menuName = "Game/Environment/Attacks/Walls attack")]
 public class WallsBulletSpawner : BulletSpawner
 {
     public Vector2 spawnArea;
@@ -35,7 +35,7 @@ public class WallsBulletSpawner : BulletSpawner
                 transform.position.x - (spawnArea.x / 2) + spawnArea.x / (bulletsPerSide - 1) * i,
                 transform.position.y - (spawnArea.y / 2)
             );
-            
+
             coroutines[i] = runner.StartCoroutine(SpawnBulletWithWarning(bulletPos, (axis == Axis.Horizontal ? Vector2.right : Vector2.up) * bulletSpeed, warnTime, Bullet, WarningImage));
         }
 
