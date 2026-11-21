@@ -1751,7 +1751,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -5
+  m_SortingOrder: -100
   m_MaskInteraction: 0
   m_Sprite: {fileID: 5875038362160349911, guid: bbfe835e8690637478bb68ccf155c84c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -2119,6 +2119,7 @@ GameObject:
   - component: {fileID: 1944921657}
   - component: {fileID: 1944921656}
   - component: {fileID: 1944921659}
+  - component: {fileID: 1944921660}
   m_Layer: 0
   m_Name: Bullet
   m_TagString: Untagged
@@ -2214,7 +2215,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game.Characters.Core::CharacterPhysicsBody
   KnockbackEventBus: {fileID: 11400000, guid: cff53617466faed4fb2258c0c105828a, type: 2}
-  startingLocomotionVelocity: {x: 1, y: 0}
+  startingLocomotionVelocity: {x: 2, y: 0}
   startingKnockbackVelocity: {x: 0, y: 0}
   knockbackDecaySpeed: 10
 --- !u!58 &1944921657
@@ -2325,11 +2326,36 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1944921660}
+        m_TargetAssemblyTypeName: ParticleEffectSpawner, Assembly-CSharp
+        m_MethodName: CreateExplosionParticleEffect
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   strength: 0
   falloffDistanceStart: 0
   knockbackRadius: 0
   damage: 1
   KnockbackEventBus: {fileID: 11400000, guid: cff53617466faed4fb2258c0c105828a, type: 2}
+--- !u!114 &1944921660
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1944921653}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0280d0b917ee074d8f5d23f3be559b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParticleEffectSpawner
+  explosionParticleEffectPrefab: {fileID: 6114989660071335489, guid: 9bb265714ee2c1d4dab0a7d5f0028dcf, type: 3}
 --- !u!1 &2100921841
 GameObject:
   m_ObjectHideFlags: 0
