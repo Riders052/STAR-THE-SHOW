@@ -3,31 +3,31 @@ using UnityEngine;
 
 public class BulletSpawner : ScriptableObject
 {
-    public GameObject Bullet;
-    public GameObject WarningImage;
-    public virtual IEnumerator SpawnBullets() { yield return null; }
+    public virtual IEnumerator SpawnBullets(Transform transform, GameObject Bullet, GameObject WarningImage, MonoBehaviour runner) { yield return null; }
 
     public AnimationCurve warningRotationCurve;
 
-    public IEnumerator SpawnBulletWithWarning(Vector2 position, Vector2 velocity, float warnTime)
+    public IEnumerator SpawnBulletWithWarning(Vector2 position, Vector2 velocity, float warnTime, GameObject Bullet, GameObject WarningImage)
     {
+        Debug.Log("Hello");
+
         GameObject warningObj = Instantiate(WarningImage);
         SpriteRenderer renderer = warningObj.GetComponent<SpriteRenderer>();
 
-        float targetRotation = Vector2.SignedAngle(Vector2.up, velocity);
+        float targetRotation = 90 + Vector2.SignedAngle(Vector2.up, velocity);
 
         warningObj.transform.position = position;
         warningObj.transform.rotation = Quaternion.Euler(0, 0, 180 - targetRotation);
 
         float t = 0;
 
-        while(t <= warnTime)
+        while(t <= 1)
         {
-            renderer.color = new Color(renderer.color.a, renderer.color.g, renderer.color.b, t / warnTime);
+            renderer.color = new Color(renderer.color.a, renderer.color.g, renderer.color.b, t);
 
-            warningObj.transform.rotation = Quaternion.Slerp(warningObj.transform.rotation, Quaternion.Euler(0, 0, targetRotation), warningRotationCurve.Evaluate(t / warnTime));
+            warningObj.transform.rotation = Quaternion.Euler(0, 0, Mathf.Lerp(180 - targetRotation, targetRotation, warningRotationCurve.Evaluate(t)));
 
-            t += Time.deltaTime;
+            t += Time.deltaTime / warnTime;
 
             yield return new WaitForEndOfFrame();            
         }
@@ -39,4 +39,6 @@ public class BulletSpawner : ScriptableObject
         bullet.transform.position = position;
         bullet.GetComponent<CharacterPhysicsBody>().physics.SetMovement(velocity);
     }
+
+    public virtual void DrawGizmos(Transform transform) {   }
 }
