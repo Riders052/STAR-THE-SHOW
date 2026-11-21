@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 
 public class ScenesLoaderManager : MonoBehaviour
 {
-    public void LoadScene(bool mode, string sceneName) //true - LoadSceneMode.Additive, false - LoadSceneMode.Single
+    public void LoadScene(string sceneName, bool mode=false) //true - LoadSceneMode.Additive, false - LoadSceneMode.Single
     {
         if(mode)
         {

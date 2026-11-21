@@ -19,7 +19,7 @@ public class MainScreen : MonoBehaviour
     void Start()
     {
         newGame.onClick.AddListener(NewGame);
-        settings.onClick.AddListener(OpenSerrings);
+        settings.onClick.AddListener(OpenSettings);
 
         Cursor.SetCursor(cursor, Vector2.zero, CursorMode.ForceSoftware);
 
@@ -29,15 +29,15 @@ public class MainScreen : MonoBehaviour
         }
     }
 
-    private void OpenSerrings()
+    public void OpenSettings()
     {
         Debug.Log("Settings");
         StartCoroutine(openCloseManager.GetComponent<OpenCloseManager>().Dark(this.gameObject, settingsMenu.gameObject, settingsColor));
     }
 
-    private void NewGame()
+    public void NewGame()
     {
-        scenesLoaderManager.GetComponent<ScenesLoaderManager>().LoadScene(false, "SampleScene");
+        scenesLoaderManager.GetComponent<ScenesLoaderManager>().LoadScene("Lobby");
         startMenu.gameObject.SetActive(false);
     }
 }
