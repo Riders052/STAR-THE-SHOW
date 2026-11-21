@@ -9,6 +9,7 @@ public class PhaseSpawner : MonoBehaviour
     public GameObject Bullet, WarningImage;
     public GameObject Hazard, HazardWarningImage;
     public GameObject Coin;
+    public GameObject parent;
 
     public int displayPhaseGizmo;
     public int phasesPast;
@@ -19,7 +20,7 @@ public class PhaseSpawner : MonoBehaviour
         StartCoroutine(PhasesCoroutine());
     }
 
-    IEnumerator PhasesCoroutine()
+    public IEnumerator PhasesCoroutine()
     {
         int phaseIndex = 0;
 
@@ -34,7 +35,7 @@ public class PhaseSpawner : MonoBehaviour
                 }
             }
 
-            yield return spawners[phaseIndex].SpawnBullets(transform, spawners[phaseIndex] is HazardsSpawner ? Hazard : (spawners[phaseIndex].seekerBullets ? SeekerBullet : Bullet), spawners[phaseIndex] is HazardsSpawner ? HazardWarningImage : WarningImage, this);
+            yield return spawners[phaseIndex].SpawnBullets(transform, spawners[phaseIndex] is HazardsSpawner ? Hazard : (spawners[phaseIndex].seekerBullets ? SeekerBullet : Bullet), spawners[phaseIndex] is HazardsSpawner ? HazardWarningImage : WarningImage, this, parent.transform);
             yield return new WaitForSeconds(1);
 
             phaseIndex = (phaseIndex + 1) % spawners.Length;

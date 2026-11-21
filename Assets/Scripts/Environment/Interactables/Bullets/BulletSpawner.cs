@@ -3,14 +3,14 @@ using UnityEngine;
 
 public class BulletSpawner : ScriptableObject
 {
-    public virtual IEnumerator SpawnBullets(Transform transform, GameObject Bullet, GameObject WarningImage, MonoBehaviour runner) { yield return null; }
+    public virtual IEnumerator SpawnBullets(Transform transform, GameObject Bullet, GameObject WarningImage, MonoBehaviour runner, Transform parent) { yield return null; }
 
     public AnimationCurve warningRotationCurve;
     public bool seekerBullets;
 
-    public IEnumerator SpawnBulletWithWarning(Vector2 position, Vector2 velocity, float warnTime, GameObject Bullet, GameObject WarningImage)
+    public IEnumerator SpawnBulletWithWarning(Vector2 position, Vector2 velocity, float warnTime, GameObject Bullet, GameObject WarningImage, Transform parent)
     {
-        GameObject warningObj = Instantiate(WarningImage);
+        GameObject warningObj = Instantiate(WarningImage, parent);
         SpriteRenderer renderer = warningObj.GetComponent<SpriteRenderer>();
 
         float targetRotation = 90 + Vector2.SignedAngle(Vector2.up, velocity);
@@ -33,7 +33,7 @@ public class BulletSpawner : ScriptableObject
 
         Destroy(warningObj);
         
-        GameObject bullet = Instantiate(Bullet);
+        GameObject bullet = Instantiate(Bullet, parent);
 
         bullet.transform.position = position;
         bullet.GetComponent<CharacterPhysicsBody>().physics.SetMovement(velocity);

@@ -19,9 +19,4 @@ public class Explosive : Interactable
     {
         healthComponent.DealDamage(damage);
     }
-
-    public void DestroySelf()
-    {
-        Destroy(gameObject);
-    }
 }
