@@ -10,8 +10,6 @@ public class BulletSpawner : ScriptableObject
 
     public IEnumerator SpawnBulletWithWarning(Vector2 position, Vector2 velocity, float warnTime, GameObject Bullet, GameObject WarningImage)
     {
-        Debug.Log("Hello");
-
         GameObject warningObj = Instantiate(WarningImage);
         SpriteRenderer renderer = warningObj.GetComponent<SpriteRenderer>();
 
