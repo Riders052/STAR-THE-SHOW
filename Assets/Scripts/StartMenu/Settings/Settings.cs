@@ -13,6 +13,8 @@ public class Settings : MonoBehaviour
 
     [SerializeField] private Button upBrightness, downBrightness;
 
+    [SerializeField] private Slider brightnessSlider;
+
     [SerializeField] private Button exit;
 
     [SerializeField] private TMP_Text overallVolumeNumber, musicNumber, effectNumber, brightnessNumber;
@@ -40,6 +42,8 @@ public class Settings : MonoBehaviour
 
         upBrightness.onClick.AddListener(() => ChangeBrightness(true));
         downBrightness.onClick.AddListener(() => ChangeBrightness(false));
+
+        brightnessSlider.onValueChanged.AddListener(ChangeBrightnessWithSlider);
 
         exit.onClick.AddListener(Exit);
 
@@ -127,6 +131,15 @@ public class Settings : MonoBehaviour
             brightness.color = color;
             brightnessNumber.text = $"{(float)Math.Round(90 - ((float)Math.Round(brightness.color.a, 2) * 100))}";
         }
+    }
+
+    private void ChangeBrightnessWithSlider(float value)
+    {
+        Color color = brightness.color;
+
+        float val = (float)Math.Round(value/-100, 2);
+        color.a = val;
+        brightness.color = color;
     }
 
     private void Exit()
