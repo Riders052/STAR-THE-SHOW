@@ -8,13 +8,16 @@ public class CharacterPhysicsBody : MonoBehaviour
     public CharacterPhysics physics { get; private set; }
     public EventBus<KnockbackEvent> KnockbackEventBus;
 
+    public Vector2 startingLocomotionVelocity;
+    public Vector2 startingKnockbackVelocity;
+
     public float knockbackDecaySpeed;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
-        physics = new CharacterPhysics(rb);
+        physics = new CharacterPhysics(rb, startingLocomotionVelocity, startingKnockbackVelocity);
     }
 
     void OnEnable()
@@ -49,5 +52,11 @@ public class CharacterPhysicsBody : MonoBehaviour
         collNormal /= collision.contactCount;
 
         physics.CollideAgainstSurface(collNormal);
+    }
+
+    void OnDrawGizmosSelected()
+    {
+        GizmosUtilities.DrawArrow(transform.position, transform.position + (Vector3)startingLocomotionVelocity, .25f, 45, Color.green);
+        GizmosUtilities.DrawArrow(transform.position, transform.position + (Vector3)startingKnockbackVelocity, .25f, 45, Color.red);
     }
 }
