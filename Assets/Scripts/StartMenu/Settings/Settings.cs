@@ -13,11 +13,15 @@ public class Settings : MonoBehaviour
 
     [SerializeField] private Button upBrightness, downBrightness;
 
+    [SerializeField] private Button screen;
+
+
     [SerializeField] private Slider brightnessSlider;
 
     [SerializeField] private Button exit;
 
     [SerializeField] private TMP_Text overallVolumeNumber, musicNumber, effectNumber, brightnessNumber;
+    [SerializeField] private TMP_Text screenMode;
 
     [SerializeField] private GameObject openCloseManager;
     [SerializeField] private Canvas mainScreen;
@@ -26,6 +30,8 @@ public class Settings : MonoBehaviour
     [SerializeField] private AudioMixer mixer;
 
     private float SpeedChange = 0.01f;
+
+    private bool isFullScreen = false;
     private Coroutine timer = null;
     private Color mainScreenColor;
     
@@ -44,6 +50,8 @@ public class Settings : MonoBehaviour
         downBrightness.onClick.AddListener(() => ChangeBrightness(false));
 
         brightnessSlider.onValueChanged.AddListener(ChangeBrightnessWithSlider);
+
+        screen.onClick.AddListener(ChangeScreen);
 
         exit.onClick.AddListener(Exit);
 
@@ -140,6 +148,23 @@ public class Settings : MonoBehaviour
         float val = (float)Math.Round(value/-100, 2);
         color.a = val;
         brightness.color = color;
+    }
+
+    private void ChangeScreen()
+    {
+        if(!isFullScreen)
+        {
+            Screen.fullScreenMode = FullScreenMode.FullScreenWindow;
+            isFullScreen = true;
+            
+            screenMode.text = "П-Э";
+        }
+        else
+        {
+            Screen.fullScreenMode = FullScreenMode.Windowed;
+            isFullScreen = false;
+            screenMode.text = "В окне";
+        }
     }
 
     private void Exit()
