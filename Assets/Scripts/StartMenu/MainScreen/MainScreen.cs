@@ -32,12 +32,11 @@ public class MainScreen : MonoBehaviour
     public void OpenSettings()
     {
         Debug.Log("Settings");
-        StartCoroutine(openCloseManager.GetComponent<OpenCloseManager>().Dark(this.gameObject, settingsMenu.gameObject, settingsColor));
+        StartCoroutine(openCloseManager.GetComponent<OpenCloseManager>().OpenCloseSettings(this.gameObject, settingsMenu.gameObject, settingsColor));
     }
 
     public void NewGame()
     {
-        scenesLoaderManager.GetComponent<ScenesLoaderManager>().LoadScene("Lobby");
-        startMenu.gameObject.SetActive(false);
+        StartCoroutine(openCloseManager.GetComponent<OpenCloseManager>().OpenGame(startMenu.gameObject));       
     }
 }

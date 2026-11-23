@@ -1,27 +1,51 @@
 using System;
+using System.Collections;
 using Unity.VectorGraphics;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class ScenesLoaderManager : MonoBehaviour
 {
-    public void LoadScene(string sceneName, bool mode=false) //true - LoadSceneMode.Additive, false - LoadSceneMode.Single
+    private bool isLoad = false;
+    public IEnumerator LoadScene(string sceneName, bool mode) //true - LoadSceneMode.Additive, false - LoadSceneMode.Single
     {
         if(mode)
         {
-            SceneManager.LoadScene(sceneName, LoadSceneMode.Additive);
-            return;
+            if(!isLoad) 
+            {
+                yield return StartCoroutine(Load(sceneName));
+            }
+        }
+        else
+        {
+            if(!isLoad) 
+            {
+                SceneManager.LoadScene(sceneName, LoadSceneMode.Single);
+            }
         }
 
-        SceneManager.LoadScene(sceneName, LoadSceneMode.Single);
-        return;
+        yield return null;
     } 
 
-    public void UploadScene(string sceneName) //true - LoadSceneMode.Additive, false - LoadSceneMode.Single
+    public void UploadScene(string sceneName)
     {
         if(SceneManager.GetSceneByName(sceneName).isLoaded)
         {
             SceneManager.UnloadSceneAsync(sceneName);
         }
+    }
+
+    private IEnumerator Load(string sceneName)
+    {
+        isLoad = true;
+        AsyncOperation load = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
+
+        if(!load.isDone)
+        {
+            yield return null;
+        }
+
+        isLoad = false;
     }
 }
