@@ -16,7 +16,7 @@ public class Settings : MonoBehaviour
     [SerializeField] private Button screen;
 
 
-    [SerializeField] private Slider brightnessSlider;
+    [SerializeField] private Slider overallVolumeSlider, musicSlider, effectSlider, brightnessSlider;
 
     [SerializeField] private Button exit;
 
@@ -48,6 +48,10 @@ public class Settings : MonoBehaviour
 
         upBrightness.onClick.AddListener(() => ChangeBrightness(true));
         downBrightness.onClick.AddListener(() => ChangeBrightness(false));
+
+        overallVolumeSlider.onValueChanged.AddListener(ChangeOverallVolumeWithSlider);
+        musicSlider.onValueChanged.AddListener(ChangeMusicWithSlider);
+        effectSlider.onValueChanged.AddListener(ChangeEffectWithSlider);
 
         brightnessSlider.onValueChanged.AddListener(ChangeBrightnessWithSlider);
 
@@ -148,6 +152,19 @@ public class Settings : MonoBehaviour
         float val = (float)Math.Round(value/-100, 2);
         color.a = val;
         brightness.color = color;
+    }
+
+    private void ChangeOverallVolumeWithSlider(float value)
+    {
+        AudioListener.volume = (float)Math.Round(value/100f, 2);
+    }
+    private void ChangeMusicWithSlider(float value)
+    {
+        mixer.SetFloat("Music", (float)Math.Round(value/100f, 2));
+    }
+    private void ChangeEffectWithSlider(float value)
+    {
+        mixer.SetFloat("Effects", (float)Math.Round(value/100f, 2));
     }
 
     private void ChangeScreen()
