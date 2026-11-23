@@ -160,11 +160,11 @@ public class Settings : MonoBehaviour
     }
     private void ChangeMusicWithSlider(float value)
     {
-        mixer.SetFloat("Music", (float)Math.Round(value/100f, 2));
+        mixer.SetFloat("Music", (float)Math.Round(value));
     }
     private void ChangeEffectWithSlider(float value)
     {
-        mixer.SetFloat("Effects", (float)Math.Round(value/100f, 2));
+        mixer.SetFloat("Effects", (float)Math.Round(value));
     }
 
     private void ChangeScreen()
