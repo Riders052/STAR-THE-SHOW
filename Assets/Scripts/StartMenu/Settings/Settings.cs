@@ -186,7 +186,7 @@ public class Settings : MonoBehaviour
 
     private void Exit()
     {
-        StartCoroutine(openCloseManager.GetComponent<OpenCloseManager>().Dark(this.gameObject, mainScreen.gameObject, mainScreenColor));
+        StartCoroutine(openCloseManager.GetComponent<OpenCloseManager>().OpenCloseSettings(this.gameObject, mainScreen.gameObject, mainScreenColor));
     }
 
     public void StartChangeValue(int index, bool isPlus, float time)
