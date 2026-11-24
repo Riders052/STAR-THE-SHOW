@@ -3,12 +3,14 @@ using UnityEngine;
 
 public class BulletSpawner : ScriptableObject
 {
-    public virtual IEnumerator SpawnBullets(Transform transform, GameObject Bullet, GameObject WarningImage, MonoBehaviour runner, Transform parent) { yield return null; }
+    public GameObject Bullet, WarningImage;
+
+    public virtual IEnumerator SpawnBullets(Transform transform, MonoBehaviour runner, Transform parent) { yield return null; }
 
     public AnimationCurve warningRotationCurve;
     public bool seekerBullets;
 
-    public IEnumerator SpawnBulletWithWarning(Vector2 position, Vector2 velocity, float warnTime, GameObject Bullet, GameObject WarningImage, Transform parent)
+    public IEnumerator SpawnBulletWithWarning(Vector2 position, Vector2 velocity, float warnTime, Transform parent)
     {
         GameObject warningObj = Instantiate(WarningImage, parent);
         SpriteRenderer renderer = warningObj.GetComponent<SpriteRenderer>();

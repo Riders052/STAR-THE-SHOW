@@ -14,6 +14,7 @@ public class PhaseSpawner : MonoBehaviour
     public int displayPhaseGizmo;
     public int phasesPast;
     public int coinsAmount;
+    public int coinsPerPhase;
 
     void Start()
     {
@@ -24,18 +25,17 @@ public class PhaseSpawner : MonoBehaviour
     {
         int phaseIndex = 0;
 
-
         while (true)
         {
             if(phasesPast >= 5)
             {
-                for (int i = 0; i < 3; i++)
+                for (int i = 0; i < coinsPerPhase; i++)
                 {
                     Instantiate(Coin).transform.position = new Vector2(Random.Range(-2, 2), Random.Range(-2, 2));
                 }
             }
 
-            yield return spawners[phaseIndex].SpawnBullets(transform, spawners[phaseIndex] is HazardsSpawner ? Hazard : (spawners[phaseIndex].seekerBullets ? SeekerBullet : Bullet), spawners[phaseIndex] is HazardsSpawner ? HazardWarningImage : WarningImage, this, parent.transform);
+            yield return spawners[phaseIndex].SpawnBullets(transform, this, parent.transform);
             yield return new WaitForSeconds(1);
 
             phaseIndex = (phaseIndex + 1) % spawners.Length;

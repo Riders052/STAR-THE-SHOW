@@ -11,7 +11,7 @@ public class HazardsSpawner : BulletSpawner
     public float lingerTime;
     public float spawnDelay;
 
-    public override IEnumerator SpawnBullets(Transform transform, GameObject Bullet, GameObject WarningImage, MonoBehaviour runner, Transform parent)
+    public override IEnumerator SpawnBullets(Transform transform, MonoBehaviour runner, Transform parent)
     {
         Coroutine[] coroutines = new Coroutine[spawnAmount];
 
@@ -19,7 +19,7 @@ public class HazardsSpawner : BulletSpawner
         {
             Vector2 position = transform.position + new Vector3(Random.Range(-spawnArea.x / 2, spawnArea.x / 2), Random.Range(-spawnArea.y / 2, spawnArea.y / 2));
 
-            coroutines[i] = runner.StartCoroutine(SpawnHazardWithWarning(position, Bullet, WarningImage, parent));
+            coroutines[i] = runner.StartCoroutine(SpawnHazardWithWarning(position, parent));
         
             yield return new WaitForSeconds(spawnDelay);
         }
@@ -30,7 +30,7 @@ public class HazardsSpawner : BulletSpawner
         }
     }
 
-    public IEnumerator SpawnHazardWithWarning(Vector2 position, GameObject Hazard, GameObject WarningImage, Transform parent)
+    public IEnumerator SpawnHazardWithWarning(Vector2 position, Transform parent)
     {
         GameObject warningObj = Instantiate(WarningImage, parent);
         SpriteRenderer renderer = warningObj.GetComponent<SpriteRenderer>();
@@ -50,7 +50,7 @@ public class HazardsSpawner : BulletSpawner
 
         Destroy(warningObj);
 
-        GameObject hazard = Instantiate(Hazard, parent);
+        GameObject hazard = Instantiate(Bullet, parent);
 
         hazard.transform.position = position;
         hazard.GetComponent<DestroySelfInSeconds>().seconds = lingerTime;

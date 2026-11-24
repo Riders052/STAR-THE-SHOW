@@ -19,7 +19,7 @@ public class WallsBulletSpawner : BulletSpawner
     public float bulletSpeed;
     public float warnTime;
 
-    public override IEnumerator SpawnBullets(Transform transform, GameObject Bullet, GameObject WarningImage, MonoBehaviour runner, Transform parent)
+    public override IEnumerator SpawnBullets(Transform transform, MonoBehaviour runner, Transform parent)
     {
         if (bulletsPerSide < 2) yield break;
 
@@ -36,7 +36,7 @@ public class WallsBulletSpawner : BulletSpawner
                 transform.position.y - (spawnArea.y / 2)
             );
 
-            coroutines[i] = runner.StartCoroutine(SpawnBulletWithWarning(bulletPos, (axis == Axis.Horizontal ? Vector2.right : Vector2.up) * bulletSpeed, warnTime, Bullet, WarningImage, parent));
+            coroutines[i] = runner.StartCoroutine(SpawnBulletWithWarning(bulletPos, (axis == Axis.Horizontal ? Vector2.right : Vector2.up) * bulletSpeed, warnTime, parent));
         }
 
         foreach (var routine in coroutines)
@@ -59,7 +59,7 @@ public class WallsBulletSpawner : BulletSpawner
                 transform.position.y + (spawnArea.y / 2)
             );
 
-            coroutines[i] = runner.StartCoroutine(SpawnBulletWithWarning(bulletPos, (axis == Axis.Horizontal ? Vector2.left : Vector2.down) * bulletSpeed, warnTime, Bullet, WarningImage, parent));
+            coroutines[i] = runner.StartCoroutine(SpawnBulletWithWarning(bulletPos, (axis == Axis.Horizontal ? Vector2.left : Vector2.down) * bulletSpeed, warnTime, parent));
         }
 
         foreach (var routine in coroutines)
