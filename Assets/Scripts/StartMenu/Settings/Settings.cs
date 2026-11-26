@@ -1,35 +1,19 @@
 using System;
-using System.Collections;
-using TMPro;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.UI;
 
 public class Settings : MonoBehaviour
 {
-    [SerializeField] private Button screen;
-
-    [SerializeField] private Slider overallVolumeSlider, musicSlider, effectSlider, brightnessSlider;
-
-    [SerializeField] private Button exit;
-
-    [SerializeField] private TMP_Text screenMode;
-
     [SerializeField] private GameObject openCloseManager;
     [SerializeField] private Canvas mainScreen;
 
     [SerializeField] private Image brightness;
     [SerializeField] private AudioMixer mixer;
-
-    private bool isFullScreen = false;
     private Color mainScreenColor;
     
     void Start()
     {
-        screen.onClick.AddListener(ChangeScreen);
-
-        exit.onClick.AddListener(Exit);
-
         if (ColorUtility.TryParseHtmlString("#ec4624", out Color сolor))
         {
             mainScreenColor = сolor;
@@ -60,24 +44,7 @@ public class Settings : MonoBehaviour
         mixer.SetFloat("Effects", (float)Math.Round(value));
     }
 
-    private void ChangeScreen()
-    {
-        if(!isFullScreen)
-        {
-            Screen.fullScreenMode = FullScreenMode.FullScreenWindow;
-            isFullScreen = true;
-            
-            screenMode.text = "П-Э";
-        }
-        else
-        {
-            Screen.fullScreenMode = FullScreenMode.Windowed;
-            isFullScreen = false;
-            screenMode.text = "В окне";
-        }
-    }
-
-    private void Exit()
+    public void Exit()
     {
         StartCoroutine(openCloseManager.GetComponent<OpenCloseManager>().OpenCloseSettings(this.gameObject, mainScreen.gameObject, mainScreenColor));
     }
