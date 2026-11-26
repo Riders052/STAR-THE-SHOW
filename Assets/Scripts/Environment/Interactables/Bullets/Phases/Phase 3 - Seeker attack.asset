@@ -38,11 +38,10 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  seekerBullets: 1
   spawnArea: {x: 4.5, y: 2.2}
   axis: 1
   bulletsPerSide: 3
-  bulletRadius: 0.0625
+  bulletRadius: 0.1
   timeBetweenSides: 0.5
   bulletSpeed: 1
   warnTime: 1

@@ -4,14 +4,12 @@ using System.Collections;
 [CreateAssetMenu(fileName = "Hazards attack", menuName = "Game/Environment/Attacks/Hazards attack")]
 public class HazardsSpawner : BulletSpawner
 {
-    public Vector2 spawnArea;
-
     public int spawnAmount;
     public float warnTime;
     public float lingerTime;
     public float spawnDelay;
 
-    public override IEnumerator SpawnBullets(Transform transform, MonoBehaviour runner, Transform parent)
+    public override IEnumerator SpawnBullets(Transform transform, Vector2 spawnArea, PhaseSpawner runner, Transform parent)
     {
         Coroutine[] coroutines = new Coroutine[spawnAmount];
 
@@ -56,8 +54,8 @@ public class HazardsSpawner : BulletSpawner
         hazard.GetComponent<DestroySelfInSeconds>().seconds = lingerTime;
     }
 
-    public override void DrawGizmos(Transform transform)
+    public override void DrawGizmos(Transform transform, PhaseSpawner runner)
     {
-        GizmosUtilities.DrawRectangle(transform.position, spawnArea, Color.red);
+        GizmosUtilities.DrawRectangle(transform.position, runner.spawnArea, Color.red);
     }
 }

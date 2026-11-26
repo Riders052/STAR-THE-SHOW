@@ -9,6 +9,7 @@ public class PhaseSpawner : MonoBehaviour
 
     public int displayPhaseGizmo;
     public int phasesPast;
+    public Vector2 spawnArea;
 
     [Header("Coin spawn settings")]
     public GameObject Coin;
@@ -35,7 +36,7 @@ public class PhaseSpawner : MonoBehaviour
                 }
             }
 
-            yield return spawners[phaseIndex].SpawnBullets(transform, this, parent.transform);
+            yield return spawners[phaseIndex].SpawnBullets(transform, spawnArea, this, parent.transform);
             yield return new WaitForSeconds(1);
 
             phaseIndex = (phaseIndex + 1) % spawners.Length;
@@ -47,6 +48,6 @@ public class PhaseSpawner : MonoBehaviour
     {
         GizmosUtilities.DrawRectangle(transform.position, coinSpawnArea, Color.darkGreen, .125f);
 
-        spawners[displayPhaseGizmo % spawners.Length].DrawGizmos(transform);
+        spawners[displayPhaseGizmo % spawners.Length].DrawGizmos(transform, this);
     }
 }

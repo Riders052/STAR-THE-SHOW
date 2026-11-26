@@ -5,10 +5,9 @@ public class BulletSpawner : ScriptableObject
 {
     public GameObject Bullet, WarningImage;
 
-    public virtual IEnumerator SpawnBullets(Transform transform, MonoBehaviour runner, Transform parent) { yield return null; }
+    public virtual IEnumerator SpawnBullets(Transform transform, Vector2 spawnArea, PhaseSpawner runner, Transform parent) { yield return null; }
 
     public AnimationCurve warningRotationCurve;
-    public bool seekerBullets;
 
     public IEnumerator SpawnBulletWithWarning(Vector2 position, Vector2 velocity, float warnTime, Transform parent)
     {
@@ -41,5 +40,5 @@ public class BulletSpawner : ScriptableObject
         bullet.GetComponent<CharacterPhysicsBody>().physics.SetMovement(velocity);
     }
 
-    public virtual void DrawGizmos(Transform transform) {   }
+    public virtual void DrawGizmos(Transform transform, PhaseSpawner runner) {   }
 }

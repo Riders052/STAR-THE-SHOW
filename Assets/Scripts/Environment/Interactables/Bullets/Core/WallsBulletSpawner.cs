@@ -4,8 +4,6 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "Walls attack", menuName = "Game/Environment/Attacks/Walls attack")]
 public class WallsBulletSpawner : BulletSpawner
 {
-    public Vector2 spawnArea;
-
     public enum Axis
     {
         Horizontal,
@@ -19,7 +17,21 @@ public class WallsBulletSpawner : BulletSpawner
     public float bulletSpeed;
     public float warnTime;
 
-    public override IEnumerator SpawnBullets(Transform transform, MonoBehaviour runner, Transform parent)
+    public Vector2 BulletPos(int idx, int amount, int side, int offset, Axis axis, Transform transform, Vector2 spawnArea)
+    {
+        return
+            (Vector2)transform.position + 
+            (axis ==
+                Axis.Vertical ?
+                    new Vector2((bulletRadius - spawnArea.x / 2) * (1 - 2 * (idx + offset / 2f) / (amount - 1)),
+                                 side * bulletRadius - spawnArea.y / (side * 2))
+                :
+                    new Vector2(side * bulletRadius - spawnArea.x / (side * 2),
+                                (bulletRadius - spawnArea.y / 2) * (1 - 2 * (idx + offset / 2f) / (amount - 1))))
+        ; 
+    }
+
+    public override IEnumerator SpawnBullets(Transform transform, Vector2 spawnArea, PhaseSpawner runner, Transform parent)
     {
         if (bulletsPerSide < 2) yield break;
 
@@ -27,37 +39,7 @@ public class WallsBulletSpawner : BulletSpawner
 
         for (int i = 0; i < bulletsPerSide; i++)
         {
-            Vector2 bulletPos = axis == Axis.Horizontal ? new Vector2(
-                transform.position.x - (spawnArea.x / 2),
-                transform.position.y - (spawnArea.y / 2) + spawnArea.y / (bulletsPerSide - 1) * i
-            ) :
-            new Vector2(
-                transform.position.x - (spawnArea.x / 2) + spawnArea.x / (bulletsPerSide - 1) * i,
-                transform.position.y - (spawnArea.y / 2)
-            );
-
-            coroutines[i] = runner.StartCoroutine(SpawnBulletWithWarning(bulletPos, (axis == Axis.Horizontal ? Vector2.right : Vector2.up) * bulletSpeed, warnTime, parent));
-        }
-
-        foreach (var routine in coroutines)
-        {
-            yield return routine;
-        }
-
-        yield return new WaitForSeconds(warnTime);
-
-        coroutines = new Coroutine[bulletsPerSide - 1];
-
-        for (int i = 0; i < bulletsPerSide - 1; i++)
-        {
-            Vector2 bulletPos = axis == Axis.Horizontal ? new Vector2(
-                transform.position.x + (spawnArea.x / 2),
-                transform.position.y - (spawnArea.y / 2) + spawnArea.y / (bulletsPerSide - 1) * i + (spawnArea.y / (2 * bulletsPerSide))
-            ) :
-            new Vector2(
-                transform.position.x - (spawnArea.x / 2) + spawnArea.x / (bulletsPerSide - 1) * i + (spawnArea.x / (2 * bulletsPerSide)),
-                transform.position.y + (spawnArea.y / 2)
-            );
+            Vector2 bulletPos = BulletPos(i, bulletsPerSide, -1, 0, axis, transform, spawnArea);
 
             coroutines[i] = runner.StartCoroutine(SpawnBulletWithWarning(bulletPos, (axis == Axis.Horizontal ? Vector2.left : Vector2.down) * bulletSpeed, warnTime, parent));
         }
@@ -66,40 +48,42 @@ public class WallsBulletSpawner : BulletSpawner
         {
             yield return routine;
         }
+
+        yield return new WaitForSeconds(timeBetweenSides);
+
+        coroutines = new Coroutine[bulletsPerSide - 1];
+
+        for (int i = 0; i < bulletsPerSide - 1; i++)
+        {
+            Vector2 bulletPos = BulletPos(i, bulletsPerSide, 1, 1, axis, transform, spawnArea);
+
+            coroutines[i] = runner.StartCoroutine(SpawnBulletWithWarning(bulletPos, (axis == Axis.Horizontal ? Vector2.right : Vector2.up) * bulletSpeed, warnTime, parent));
+        }
+
+        foreach (var routine in coroutines)
+        {
+            yield return routine;
+        }
     }
 
-    public override void DrawGizmos(Transform transform)
+    public override void DrawGizmos(Transform transform, PhaseSpawner runner)
     {
-        GizmosUtilities.DrawRectangle(transform.position, spawnArea, Color.red);
+        GizmosUtilities.DrawRectangle(transform.position, runner.spawnArea, Color.red);
 
         if(bulletsPerSide < 2) return;
 
         for (int i = 0; i < bulletsPerSide; i++)
         {
-            Vector2 bulletPos = axis == Axis.Horizontal ? new Vector2(
-                transform.position.x - (spawnArea.x / 2),
-                transform.position.y - (spawnArea.y / 2) + spawnArea.y / (bulletsPerSide - 1) * i
-            ) :
-            new Vector2(
-                transform.position.x - (spawnArea.x / 2) + spawnArea.x / (bulletsPerSide - 1) * i,
-                transform.position.y - (spawnArea.y / 2)
-            );
+            Vector2 bulletPos = BulletPos(i, bulletsPerSide, -1, 0, axis, transform, runner.spawnArea);
 
             GizmosUtilities.DrawCircle(bulletPos, bulletRadius, Color.red);
         }
 
         for (int i = 0; i < bulletsPerSide - 1; i++)
         {
-            Vector2 bulletPos = axis == Axis.Horizontal ? new Vector2(
-                transform.position.x + (spawnArea.x / 2),
-                transform.position.y - (spawnArea.y / 2) + spawnArea.y / (bulletsPerSide - 1) * i + (spawnArea.y / (2 * bulletsPerSide))
-            ) :
-            new Vector2(
-                transform.position.x - (spawnArea.x / 2) + spawnArea.x / (bulletsPerSide - 1) * i + (spawnArea.x / (2 * bulletsPerSide)),
-                transform.position.y + (spawnArea.y / 2)
-            );
+            Vector2 bulletPos = BulletPos(i, bulletsPerSide, 1, 1, axis, transform, runner.spawnArea);
 
-            GizmosUtilities.DrawCircle(bulletPos, bulletRadius, Color.red);
+            GizmosUtilities.DrawCircle(bulletPos, bulletRadius, Color.darkRed);
         }
     }
 }

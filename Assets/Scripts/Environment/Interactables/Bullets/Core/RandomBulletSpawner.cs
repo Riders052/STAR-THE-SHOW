@@ -4,14 +4,12 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "Random bullets attack", menuName = "Game/Environment/Attacks/Random bullets attack")]
 public class RandomBulletSpawner : BulletSpawner
 {
-    public Vector2 spawnArea;
-
     public float bulletSpeed;
     public int bulletsAmount;
     public float warnTime;
     public AnimationCurve warnSpeedupCurve;
 
-    public override IEnumerator SpawnBullets(Transform transform, MonoBehaviour runner, Transform parent)
+    public override IEnumerator SpawnBullets(Transform transform, Vector2 spawnArea, PhaseSpawner runner, Transform parent)
     {
         for (int i = 0; i < bulletsAmount; i++)
         {
@@ -22,8 +20,8 @@ public class RandomBulletSpawner : BulletSpawner
         }
     }
 
-    public override void DrawGizmos(Transform transform)
+    public override void DrawGizmos(Transform transform, PhaseSpawner runner)
     {
-        GizmosUtilities.DrawRectangle(transform.position, spawnArea, Color.red);
+        GizmosUtilities.DrawRectangle(transform.position, runner.spawnArea, Color.red);
     }
 }
