@@ -5,16 +5,16 @@ public class PhaseSpawner : MonoBehaviour
 {
     public BulletSpawner[] spawners;
 
-    public GameObject SeekerBullet;
-    public GameObject Bullet, WarningImage;
-    public GameObject Hazard, HazardWarningImage;
-    public GameObject Coin;
     public GameObject parent;
 
     public int displayPhaseGizmo;
     public int phasesPast;
+
+    [Header("Coin spawn settings")]
+    public GameObject Coin;
     public int coinsAmount;
     public int coinsPerPhase;
+    public Vector2 coinSpawnArea;
 
     void Start()
     {
@@ -31,7 +31,7 @@ public class PhaseSpawner : MonoBehaviour
             {
                 for (int i = 0; i < coinsPerPhase; i++)
                 {
-                    Instantiate(Coin).transform.position = new Vector2(Random.Range(-2, 2), Random.Range(-2, 2));
+                    Instantiate(Coin).transform.position = transform.position + new Vector3(Random.Range(-coinSpawnArea.x / 2, coinSpawnArea.x / 2), Random.Range(-coinSpawnArea.y / 2, coinSpawnArea.y / 2));
                 }
             }
 
@@ -45,6 +45,8 @@ public class PhaseSpawner : MonoBehaviour
 
     void OnDrawGizmos()
     {
+        GizmosUtilities.DrawRectangle(transform.position, coinSpawnArea, Color.darkGreen, .125f);
+
         spawners[displayPhaseGizmo % spawners.Length].DrawGizmos(transform);
     }
 }

@@ -2352,17 +2352,13 @@ MonoBehaviour:
   - {fileID: 11400000, guid: aade9455ee714ae479be1030fe563d8b, type: 2}
   - {fileID: 11400000, guid: 04bb76afbe0e0d34f89432200dd11668, type: 2}
   - {fileID: 11400000, guid: 3cda31a75f4a6ff41a45114c85be6fb7, type: 2}
-  SeekerBullet: {fileID: 353897486894400820, guid: 545302257011fee4cbfe795e6bf380a3, type: 3}
-  Bullet: {fileID: 353897486894400820, guid: 54154b3e2bde69d4490cc8a42ee58b8b, type: 3}
-  WarningImage: {fileID: 2263541961858384818, guid: c8a5a398c3ff1314ebce24eb9fd19148, type: 3}
-  Hazard: {fileID: 3526654678105551704, guid: ee9569e8d29fb264486384788c9594fb, type: 3}
-  HazardWarningImage: {fileID: 4128102282501618923, guid: 0a5642271ce310f45932294709f55af0, type: 3}
-  Coin: {fileID: 353897486894400820, guid: 1391cd39d52dcc84384f2c04d2e2b939, type: 3}
   parent: {fileID: 1539620063}
   displayPhaseGizmo: 0
-  phasesPast: 0
+  phasesPast: 5
+  Coin: {fileID: 353897486894400820, guid: 1391cd39d52dcc84384f2c04d2e2b939, type: 3}
   coinsAmount: 2
-  coinsPerPhase: 0
+  coinsPerPhase: 3
+  coinSpawnArea: {x: 4.5, y: 2}
 --- !u!1 &1867800382
 GameObject:
   m_ObjectHideFlags: 0
