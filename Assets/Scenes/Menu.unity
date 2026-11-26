@@ -6545,13 +6545,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a772ad0ea4ff2254b9ca165e99ae1e55, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Settings
-  screen: {fileID: 918125176}
-  overallVolumeSlider: {fileID: 966206250}
-  musicSlider: {fileID: 1396859449}
-  effectSlider: {fileID: 683208947}
-  brightnessSlider: {fileID: 1685957055}
-  exit: {fileID: 1991099505}
-  screenMode: {fileID: 1059076775}
   openCloseManager: {fileID: 1833751379}
   mainScreen: {fileID: 1725496439}
   brightness: {fileID: 1403737954}
