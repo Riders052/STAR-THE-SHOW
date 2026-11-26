@@ -2358,7 +2358,7 @@ MonoBehaviour:
   Coin: {fileID: 353897486894400820, guid: 1391cd39d52dcc84384f2c04d2e2b939, type: 3}
   coinsAmount: 2
   coinsPerPhase: 3
-  coinSpawnArea: {x: 4.5, y: 2}
+  coinSpawnArea: {x: 4.25, y: 2}
 --- !u!1 &1867800382
 GameObject:
   m_ObjectHideFlags: 0
