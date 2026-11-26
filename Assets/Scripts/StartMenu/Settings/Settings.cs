@@ -1,15 +1,21 @@
 using System;
 using UnityEngine;
-using UnityEngine.Audio;
+using UnityEngine.Events;
 using UnityEngine.UI;
 
 public class Settings : MonoBehaviour
 {
+    [SerializeField] private SettingsConfig defaultSettings;
+
     [SerializeField] private GameObject openCloseManager;
     [SerializeField] private Canvas mainScreen;
 
     [SerializeField] private Image brightness;
-    [SerializeField] private AudioMixer mixer;
+
+    public SettingsConfigHolder settingsConfigHolder;
+
+    public UnityEvent<SettingsConfig> OnSettingsUpdated;
+    
     private Color mainScreenColor;
     
     void Start()
@@ -18,6 +24,9 @@ public class Settings : MonoBehaviour
         {
             mainScreenColor = сolor;
         }
+
+        settingsConfigHolder.settingsConfig = defaultSettings;
+        OnSettingsUpdated?.Invoke(settingsConfigHolder.settingsConfig);
 
         this.gameObject.SetActive(false);
     }
@@ -29,19 +38,6 @@ public class Settings : MonoBehaviour
         float val = (float)Math.Round(value/-100, 2);
         color.a = val;
         brightness.color = color;
-    }
-
-    public void ChangeOverallVolumeWithSlider(float value)
-    {
-        AudioListener.volume = (float)Math.Round(value/100f, 2);
-    }
-    public void ChangeMusicWithSlider(float value)
-    {
-        mixer.SetFloat("Music", (float)Math.Round(value));
-    }
-    public void ChangeEffectWithSlider(float value)
-    {
-        mixer.SetFloat("Effects", (float)Math.Round(value));
     }
 
     public void Exit()

@@ -39,7 +39,7 @@ AudioMixerController:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: NewAudioMixer
+  m_Name: AudioMixer
   m_OutputGroup: {fileID: 0}
   m_MasterGroup: {fileID: 24300002}
   m_Snapshots:
@@ -51,6 +51,8 @@ AudioMixerController:
   m_ExposedParameters:
   - guid: dae7bf6e7be3f6f43a8160c9caee523e
     name: Effects
+  - guid: 1858297928e0d5c49af12275bfa71006
+    name: Master
   - guid: 4e37647c91776754394616acdc08986b
     name: Music
   m_AudioMixerGroupViews:

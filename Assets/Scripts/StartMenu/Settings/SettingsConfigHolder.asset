@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: SettingsConfigHolder
   m_EditorClassIdentifier: Assembly-CSharp::SettingsConfigHolder
   settingsConfig:
-    overallVolume: 0
+    overallVolume: -13
     musicVolume: 0
     effectsVolume: 0
     brightnessValue: 0
-    isFullScreen: 0
+    isFullScreen: 1

@@ -1,4 +1,3 @@
-using NUnit.Framework;
 using TMPro;
 using UnityEngine;
 
@@ -6,10 +5,10 @@ public class ScreenChanger : MonoBehaviour
 {
     [SerializeField] private TMP_Text screenMode;
 
-    private bool isFullScreen = false;
+    public SettingsConfigHolder settingsConfigHolder;
     public void ChangeScreen()
     {
-        if(!isFullScreen)
+        if(!settingsConfigHolder.settingsConfig.isFullScreen)
         {
             FullScreen();
         }
@@ -22,7 +21,7 @@ public class ScreenChanger : MonoBehaviour
     private void FullScreen()
     {
         Screen.fullScreenMode = FullScreenMode.FullScreenWindow;
-        isFullScreen = true;
+        settingsConfigHolder.settingsConfig.isFullScreen = true;
         
         screenMode.text = "П-Э";
     }
@@ -30,7 +29,7 @@ public class ScreenChanger : MonoBehaviour
     private void Window()
     {
         Screen.fullScreenMode = FullScreenMode.Windowed;
-        isFullScreen = false;
+        settingsConfigHolder.settingsConfig.isFullScreen = false;
 
         screenMode.text = "В окне";
     }
