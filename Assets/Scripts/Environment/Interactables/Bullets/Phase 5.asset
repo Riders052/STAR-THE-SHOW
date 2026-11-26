@@ -12,12 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9fcb2cfd0b623874390704b8e5ae8189, type: 3}
   m_Name: Phase 5
   m_EditorClassIdentifier: Game.Environment::HazardsSpawner
+  Bullet: {fileID: 3526654678105551704, guid: ee9569e8d29fb264486384788c9594fb, type: 3}
+  WarningImage: {fileID: 4128102282501618923, guid: 0a5642271ce310f45932294709f55af0, type: 3}
   warningRotationCurve:
     serializedVersion: 2
     m_Curve: []
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+  seekerBullets: 0
   spawnArea: {x: 4.5, y: 2.2}
   spawnAmount: 5
   warnTime: 1

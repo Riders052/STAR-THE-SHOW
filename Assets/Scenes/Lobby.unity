@@ -660,8 +660,8 @@ MonoBehaviour:
   DamageTakenEventBus: {fileID: 11400000, guid: b402c82f99af11f43a133653674b9b6b, type: 2}
   offset: {x: 0, y: 0.25}
   currentHealthFontSize: 72
-  shakeStrength: 5
-  shakeDecaySpeed: 2
+  shakeStrength: 25
+  shakeDecaySpeed: 1
 --- !u!114 &337373902
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2362,6 +2362,7 @@ MonoBehaviour:
   displayPhaseGizmo: 0
   phasesPast: 0
   coinsAmount: 2
+  coinsPerPhase: 0
 --- !u!1 &1867800382
 GameObject:
   m_ObjectHideFlags: 0
