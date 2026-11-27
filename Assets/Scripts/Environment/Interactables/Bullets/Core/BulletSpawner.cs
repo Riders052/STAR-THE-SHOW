@@ -23,7 +23,7 @@ public class BulletSpawner : ScriptableObject
 
         while(t <= 1)
         {
-            renderer.color = new Color(renderer.color.a, renderer.color.g, renderer.color.b, t);
+            renderer.color = new Color(renderer.color.r, renderer.color.g, renderer.color.b, t);
 
             warningObj.transform.rotation = Quaternion.Euler(0, 0, Mathf.Lerp(180 - targetRotation, targetRotation, warningRotationCurve.Evaluate(t)));
 
