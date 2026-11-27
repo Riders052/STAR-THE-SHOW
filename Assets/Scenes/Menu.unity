@@ -6593,7 +6593,6 @@ MonoBehaviour:
     isFullScreen: 1
   openCloseManager: {fileID: 1833751379}
   mainScreen: {fileID: 1725496439}
-  brightness: {fileID: 1403737954}
   settingsConfigHolder: {fileID: 11400000, guid: fc0a0b23873385a4da84c16bd21d3763, type: 2}
   OnSettingsUpdated:
     m_PersistentCalls:
