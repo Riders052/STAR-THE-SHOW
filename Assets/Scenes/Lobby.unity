@@ -491,7 +491,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &324669948
 RectTransform:
   m_ObjectHideFlags: 0
@@ -507,9 +507,9 @@ RectTransform:
   - {fileID: 422067582}
   m_Father: {fileID: 1764234614}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 160, y: -60}
+  m_AnchorMin: {x: 1, y: 1}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: -160, y: -60}
   m_SizeDelta: {x: 300, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &324669949
@@ -2302,6 +2302,11 @@ MonoBehaviour:
   coins: 0
   CoinCollectedEventBus: {fileID: 11400000, guid: 75e6b95d62051224b95b46b56a18ea89, type: 2}
   coinCounter: {fileID: 1494422743}
+--- !u!4 &1839135545 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5701903879815343290, guid: 1c45dcbb2c9674a41bde59e0dbb9ac23, type: 3}
+  m_PrefabInstance: {fileID: 6621439134974299091}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1866878113
 GameObject:
   m_ObjectHideFlags: 0
@@ -2352,7 +2357,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: aade9455ee714ae479be1030fe563d8b, type: 2}
   - {fileID: 11400000, guid: 04bb76afbe0e0d34f89432200dd11668, type: 2}
   - {fileID: 11400000, guid: 3cda31a75f4a6ff41a45114c85be6fb7, type: 2}
-  parent: {fileID: 1539620063}
+  parent: {fileID: 1539620064}
+  player: {fileID: 1839135545}
   displayPhaseGizmo: 0
   phasesPast: 5
   spawnArea: {x: 5.25, y: 2.2}

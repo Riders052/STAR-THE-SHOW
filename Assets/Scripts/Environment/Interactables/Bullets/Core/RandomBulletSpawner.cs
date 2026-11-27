@@ -7,16 +7,16 @@ public class RandomBulletSpawner : BulletSpawner
     public float bulletSpeed;
     public int bulletsAmount;
     public float warnTime;
-    public AnimationCurve warnSpeedupCurve;
+    public AnimationCurve bulletsTimeCurve;
 
-    public override IEnumerator SpawnBullets(Transform transform, Vector2 spawnArea, PhaseSpawner runner, Transform parent)
+    public override IEnumerator SpawnBullets(Transform transform, Vector2 spawnArea, PhaseSpawner runner, Transform parent, Transform player)
     {
         for (int i = 0; i < bulletsAmount; i++)
         {
             Vector2 position = transform.position + new Vector3(Random.Range(-spawnArea.x / 2, spawnArea.x / 2), Random.Range(-spawnArea.y / 2, spawnArea.y / 2));
             Vector2 velocity = Quaternion.Euler(0, 0, Random.Range(0, 360)) * Vector2.right * bulletSpeed;
 
-            yield return SpawnBulletWithWarning(position, velocity, warnTime * warnSpeedupCurve.Evaluate(i / (float)bulletsAmount), parent);
+            yield return SpawnBulletWithWarning(position, velocity, warnTime * bulletsTimeCurve.Evaluate(i / (float)bulletsAmount), parent, player);
         }
     }
 

@@ -31,7 +31,7 @@ public class WallsBulletSpawner : BulletSpawner
         ; 
     }
 
-    public override IEnumerator SpawnBullets(Transform transform, Vector2 spawnArea, PhaseSpawner runner, Transform parent)
+    public override IEnumerator SpawnBullets(Transform transform, Vector2 spawnArea, PhaseSpawner runner, Transform parent, Transform player)
     {
         if (bulletsPerSide < 2) yield break;
 
@@ -41,7 +41,7 @@ public class WallsBulletSpawner : BulletSpawner
         {
             Vector2 bulletPos = BulletPos(i, bulletsPerSide, -1, 0, axis, transform, spawnArea);
 
-            coroutines[i] = runner.StartCoroutine(SpawnBulletWithWarning(bulletPos, (axis == Axis.Horizontal ? Vector2.left : Vector2.down) * bulletSpeed, warnTime, parent));
+            coroutines[i] = runner.StartCoroutine(SpawnBulletWithWarning(bulletPos, (axis == Axis.Horizontal ? Vector2.left : Vector2.down) * bulletSpeed, warnTime, parent, player));
         }
 
         foreach (var routine in coroutines)
@@ -57,7 +57,7 @@ public class WallsBulletSpawner : BulletSpawner
         {
             Vector2 bulletPos = BulletPos(i, bulletsPerSide, 1, 1, axis, transform, spawnArea);
 
-            coroutines[i] = runner.StartCoroutine(SpawnBulletWithWarning(bulletPos, (axis == Axis.Horizontal ? Vector2.right : Vector2.up) * bulletSpeed, warnTime, parent));
+            coroutines[i] = runner.StartCoroutine(SpawnBulletWithWarning(bulletPos, (axis == Axis.Horizontal ? Vector2.right : Vector2.up) * bulletSpeed, warnTime, parent, player));
         }
 
         foreach (var routine in coroutines)

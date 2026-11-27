@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 698715485923410345}
   - component: {fileID: 2846754840136982478}
+  - component: {fileID: 8445886259399058323}
   m_Layer: 0
   m_Name: Static Warning Indicator
   m_TagString: Untagged
@@ -82,12 +83,25 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 1753794572040506326, guid: 0634659199bfc634bbe80db68f6e16a2, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 0.25, b: 0.25, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 0.89}
+  m_Size: {x: 1, y: 0.88}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &8445886259399058323
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4128102282501618923}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ad450d4c4ee409429fdf1dd6f1c9f0e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Environment::FlashingWarning
+  frequency: 20

@@ -5,7 +5,8 @@ public class PhaseSpawner : MonoBehaviour
 {
     public BulletSpawner[] spawners;
 
-    public GameObject parent;
+    public Transform parent;
+    public Transform player;
 
     public int displayPhaseGizmo;
     public int phasesPast;
@@ -36,7 +37,7 @@ public class PhaseSpawner : MonoBehaviour
                 }
             }
 
-            yield return spawners[phaseIndex].SpawnBullets(transform, spawnArea, this, parent.transform);
+            yield return spawners[phaseIndex].SpawnBullets(transform, spawnArea, this, parent, player);
             yield return new WaitForSeconds(1);
 
             phaseIndex = (phaseIndex + 1) % spawners.Length;
