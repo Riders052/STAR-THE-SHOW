@@ -1,16 +1,19 @@
+using System;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class BrightnessManager : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    [SerializeField] private Image brightness;
 
-    // Update is called once per frame
-    void Update()
+    public SettingsConfigHolder settingsConfigHolder;
+
+
+    public void ChangeBrightnessWithSlider()
     {
-        
+        Color color = brightness.color;
+
+        color.a = settingsConfigHolder.settingsConfig.brightnessValue;
+        brightness.color = color;
     }
 }
