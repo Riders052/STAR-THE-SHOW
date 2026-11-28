@@ -6601,11 +6601,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Settings
   defaultSettings:
-    overallVolume: 20
+    overallVolume: 0
     musicVolume: 0
     effectsVolume: 0
     brightnessValue: 0
-    isFullScreen: 1
+    isFullScreen: 0
   openCloseManager: {fileID: 1833751379}
   mainScreen: {fileID: 1725496439}
   settingsConfigHolder: {fileID: 11400000, guid: fc0a0b23873385a4da84c16bd21d3763, type: 2}
@@ -6614,7 +6614,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1773186600}
         m_TargetAssemblyTypeName: VolumeManager, Assembly-CSharp
-        m_MethodName: ChangeOverallVolumeWithSlider
+        m_MethodName: ChangeEffectWithSlider
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -6638,7 +6638,7 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 1773186600}
         m_TargetAssemblyTypeName: VolumeManager, Assembly-CSharp
-        m_MethodName: ChangeEffectWithSlider
+        m_MethodName: ChangeOverallVolumeWithSlider
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

@@ -8,6 +8,8 @@ public class GameDebugger : MonoBehaviour
     public GameObject Menu, parent;
     public PhaseSpawner phaseSpawner;
 
+    public PhaseInterruptedEventBus phaseInterruptedEventBus;
+
     void Awake()
     {
         input = GetComponent<PlayerInput>();
@@ -22,12 +24,7 @@ public class GameDebugger : MonoBehaviour
 
         if (input.actions["StopAttacks"].WasPressedThisFrame() && phaseSpawner.PhasesCoroutine() != null)
         {
-            phaseSpawner.StopAllCoroutines();
-
-            foreach(Transform child in parent.transform)
-            {
-                Destroy(child.gameObject);
-            }
+            phaseInterruptedEventBus.Raise(phaseSpawner.phasesPast);
         }
 
         if (input.actions["OpenMenu"].WasPressedThisFrame())

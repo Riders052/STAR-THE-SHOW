@@ -252,7 +252,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0280d0b917ee074d8f5d23f3be559b3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game.Environment::ParticleEffectSpawner
-  explosionParticleEffectPrefab: {fileID: 6114989660071335489, guid: 9bb265714ee2c1d4dab0a7d5f0028dcf, type: 3}
+  explosionParticleEffectPrefab: {fileID: 6114989660071335489, guid: b9b4028a94955fb47b96685528131e18, type: 3}
 --- !u!114 &519514893952806300
 MonoBehaviour:
   m_ObjectHideFlags: 0

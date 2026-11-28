@@ -10,11 +10,12 @@ GameObject:
   m_Component:
   - component: {fileID: 2925833860445994469}
   - component: {fileID: 5365158163247205705}
-  - component: {fileID: 682062452993636017}
-  - component: {fileID: 2107145630586182242}
-  - component: {fileID: 3568665890390599264}
+  - component: {fileID: 7276648542254328592}
+  - component: {fileID: 5860525924043775854}
+  - component: {fileID: 3145524215423321767}
+  - component: {fileID: 810573085863014762}
   m_Layer: 0
-  m_Name: Explosive
+  m_Name: Hazard
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -30,8 +31,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.25, y: 0.25, z: 0.25}
-  m_ConstrainProportionsScale: 1
+  m_LocalScale: {x: 0.3, y: 0.3, z: 0.3}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -94,7 +95,50 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &682062452993636017
+--- !u!50 &7276648542254328592
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3526654678105551704}
+  m_BodyType: 2
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 0
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 1
+  m_Constraints: 0
+--- !u!114 &5860525924043775854
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3526654678105551704}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4aa76f410b60e348921a27d032d7616, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Characters.Core::CharacterPhysicsBody
+  KnockbackEventBus: {fileID: 11400000, guid: cff53617466faed4fb2258c0c105828a, type: 2}
+  startingLocomotionVelocity: {x: 0, y: 0}
+  startingKnockbackVelocity: {x: 0, y: 0}
+  knockbackDecaySpeed: 1
+--- !u!114 &3145524215423321767
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -105,12 +149,12 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0f891c44677de06449db2d081e58981c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Explosive
+  m_EditorClassIdentifier: Game.Environment::Explosive
   OnInteractionPhysics:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 682062452993636017}
-        m_TargetAssemblyTypeName: Explosive, Assembly-CSharp
+      - m_Target: {fileID: 3145524215423321767}
+        m_TargetAssemblyTypeName: Explosive, Game.Environment
         m_MethodName: Explode
         m_Mode: 0
         m_Arguments:
@@ -124,8 +168,8 @@ MonoBehaviour:
   OnInteractionHealth:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 682062452993636017}
-        m_TargetAssemblyTypeName: Explosive, Assembly-CSharp
+      - m_Target: {fileID: 3145524215423321767}
+        m_TargetAssemblyTypeName: Explosive, Game.Environment
         m_MethodName: DealDamage
         m_Mode: 0
         m_Arguments:
@@ -139,8 +183,8 @@ MonoBehaviour:
   OnInteraction:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 682062452993636017}
-        m_TargetAssemblyTypeName: Explosive, Assembly-CSharp
+      - m_Target: {fileID: 3145524215423321767}
+        m_TargetAssemblyTypeName: Explosive, Game.Environment
         m_MethodName: DestroySelf
         m_Mode: 1
         m_Arguments:
@@ -151,12 +195,12 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  strength: 10
-  falloffDistanceStart: 1
-  knockbackRadius: 5
+  strength: 5
+  falloffDistanceStart: 0.5
+  knockbackRadius: 2
   damage: 1
   KnockbackEventBus: {fileID: 11400000, guid: cff53617466faed4fb2258c0c105828a, type: 2}
---- !u!58 &2107145630586182242
+--- !u!58 &810573085863014762
 CircleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -191,17 +235,4 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 0.5
---- !u!114 &3568665890390599264
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3526654678105551704}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c88b7ffe5d7849549bf7c8e5ef9dbe23, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Game.Environment::DestroySelfInSeconds
-  seconds: 0
+  m_Radius: 0.49999997

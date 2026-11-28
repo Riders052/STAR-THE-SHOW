@@ -10,8 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 44ae6efaa7feaf74784b84041520e4b1, type: 3}
-  m_Name: Phase 1
-  m_EditorClassIdentifier: Assembly-CSharp::PhaseOneBulletSpawner
+  m_Name: Phase 3 - Seeker attack
+  m_EditorClassIdentifier: Game.Environment::WallsBulletSpawner
+  Bullet: {fileID: 353897486894400820, guid: 545302257011fee4cbfe795e6bf380a3, type: 3}
+  WarningImage: {fileID: 2263541961858384818, guid: 10b72e6023688ae47a186a5ec800a077, type: 3}
   warningRotationCurve:
     serializedVersion: 2
     m_Curve:
@@ -36,10 +38,9 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  spawnArea: {x: 4.5, y: 2.2}
-  axis: 0
-  bulletsPerSide: 5
-  bulletRadius: 0.0625
-  timeBetweenSides: 1
-  bulletSpeed: 3
+  axis: 1
+  bulletsPerSide: 3
+  bulletRadius: 0.1
+  timeBetweenSides: 0.5
+  bulletSpeed: 1
   warnTime: 1

@@ -10,8 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 44ae6efaa7feaf74784b84041520e4b1, type: 3}
-  m_Name: Phase 2
+  m_Name: Phase 2 - Vertical attack
   m_EditorClassIdentifier: Assembly-CSharp::PhaseOneBulletSpawner
+  Bullet: {fileID: 353897486894400820, guid: 54154b3e2bde69d4490cc8a42ee58b8b, type: 3}
+  WarningImage: {fileID: 2263541961858384818, guid: c8a5a398c3ff1314ebce24eb9fd19148, type: 3}
   warningRotationCurve:
     serializedVersion: 2
     m_Curve:
@@ -39,7 +41,7 @@ MonoBehaviour:
   spawnArea: {x: 4.5, y: 2.15}
   axis: 1
   bulletsPerSide: 7
-  bulletRadius: 0.0625
+  bulletRadius: 0.1
   timeBetweenSides: 1
   bulletSpeed: 3
   warnTime: 1

@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
@@ -13,6 +14,16 @@ public class CharacterPhysicsBody : MonoBehaviour
 
     public float knockbackDecaySpeed;
 
+    public void TakeKnockback(KnockbackEvent _)
+    {
+        if(this == null || physics == null) return;
+
+        if ((_.affectedLayers.value & (1 << gameObject.layer)) != 0 && physics != null)
+        {
+            physics.TakeKnockback(_);
+        }
+    }
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
@@ -22,12 +33,14 @@ public class CharacterPhysicsBody : MonoBehaviour
 
     void OnEnable()
     {
-        KnockbackEventBus.Subscribe((_) => { if((_.affectedLayers.value & (1 << gameObject.layer)) != 0) physics.TakeKnockback(_); });
+        if(physics == null) physics = new CharacterPhysics(rb, startingLocomotionVelocity, startingKnockbackVelocity);
+
+        KnockbackEventBus.Subscribe(TakeKnockback);
     }
 
-    void OnDisable()
+    void OnDestroy()
     {
-        KnockbackEventBus.Unsubscribe((_) => { if ((_.affectedLayers.value & (1 << gameObject.layer)) != 0) physics.TakeKnockback(_); });
+        KnockbackEventBus.Unsubscribe(TakeKnockback);
     }
 
     // Update is called once per frame
