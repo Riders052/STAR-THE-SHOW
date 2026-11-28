@@ -10,11 +10,12 @@ GameObject:
   m_Component:
   - component: {fileID: 5701903879815343290}
   - component: {fileID: 2668244434309683647}
+  - component: {fileID: 6965177972351231666}
   - component: {fileID: 6254421485664860203}
   - component: {fileID: 2994897049414326931}
   - component: {fileID: 438768957487787075}
-  - component: {fileID: 6965177972351231666}
   - component: {fileID: 5145622957594060107}
+  - component: {fileID: 2061016463550340223}
   m_Layer: 3
   m_Name: Player
   m_TagString: Untagged
@@ -65,50 +66,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 4
---- !u!114 &6254421485664860203
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2056811726713662574}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 55074d79d4b30c74988cdaca1bf949d6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerInputReceiver
---- !u!114 &2994897049414326931
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2056811726713662574}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 817976c60c16f794284da9d4234aba1d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovementController
-  moveSpeed: 3
-  stoppingDistance: 0.25
-  maxSpeedDistance: 1
-  stoppingSpeed: 5
---- !u!114 &438768957487787075
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2056811726713662574}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a4aa76f410b60e348921a27d032d7616, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Game.Characters.Core::CharacterPhysicsBody
-  KnockbackEventBus: {fileID: 11400000, guid: cff53617466faed4fb2258c0c105828a, type: 2}
-  startingLocomotionVelocity: {x: 0, y: 0}
-  startingKnockbackVelocity: {x: 0, y: 0}
-  knockbackDecaySpeed: 20
 --- !u!61 &6965177972351231666
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -155,6 +112,47 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.25, y: 0.25}
   m_EdgeRadius: 0
+--- !u!114 &6254421485664860203
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2056811726713662574}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55074d79d4b30c74988cdaca1bf949d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInputReceiver
+--- !u!114 &2994897049414326931
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2056811726713662574}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 817976c60c16f794284da9d4234aba1d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovementController
+  playerMovementConfig: {fileID: 11400000, guid: 1fda2b40f9336e44498c920ff13030de, type: 2}
+--- !u!114 &438768957487787075
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2056811726713662574}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4aa76f410b60e348921a27d032d7616, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Characters.Core::CharacterPhysicsBody
+  KnockbackEventBus: {fileID: 11400000, guid: cff53617466faed4fb2258c0c105828a, type: 2}
+  startingLocomotionVelocity: {x: 0, y: 0}
+  startingKnockbackVelocity: {x: 0, y: 0}
+  knockbackDecaySpeed: 20
 --- !u!114 &5145622957594060107
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -181,6 +179,21 @@ MonoBehaviour:
   OnHealed:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &2061016463550340223
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2056811726713662574}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ab10f5cfc8d6b64e8c1460376d566ad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Characters.Player::PlayerCoins
+  coins: 0
+  CoinCollectedEventBus: {fileID: 11400000, guid: 75e6b95d62051224b95b46b56a18ea89, type: 2}
+  coinCounter: {fileID: 0}
 --- !u!1 &2142923056796282713
 GameObject:
   m_ObjectHideFlags: 0

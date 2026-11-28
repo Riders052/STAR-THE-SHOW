@@ -1644,8 +1644,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -104, y: -20}
-  m_SizeDelta: {x: 200, y: 50}
+  m_AnchoredPosition: {x: -110, y: -60}
+  m_SizeDelta: {x: 200, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1494422743
 MonoBehaviour:
@@ -1703,8 +1703,8 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 2
-  m_VerticalAlignment: 256
+  m_HorizontalAlignment: 4
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -2116,37 +2116,17 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!1 &1839135530 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2056811726713662574, guid: 1c45dcbb2c9674a41bde59e0dbb9ac23, type: 3}
-  m_PrefabInstance: {fileID: 6621439134974299091}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1839135538 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5145622957594060107, guid: 1c45dcbb2c9674a41bde59e0dbb9ac23, type: 3}
   m_PrefabInstance: {fileID: 6621439134974299091}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1839135530}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 486a746564094b6458ce07d8701ff90e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game.Characters.Core::HealthComponent
---- !u!114 &1839135539
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1839135530}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8ab10f5cfc8d6b64e8c1460376d566ad, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Game.Characters.Player::PlayerCoins
-  coins: 0
-  CoinCollectedEventBus: {fileID: 11400000, guid: 75e6b95d62051224b95b46b56a18ea89, type: 2}
-  coinCounter: {fileID: 1494422743}
 --- !u!4 &1839135545 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5701903879815343290, guid: 1c45dcbb2c9674a41bde59e0dbb9ac23, type: 3}
@@ -2467,7 +2447,7 @@ MonoBehaviour:
   - {fileID: -2034175808, guid: 86a3bd7e25656f64eb3aee81d60e2fa4, type: 3}
   - {fileID: -8852995704630408839, guid: 86a3bd7e25656f64eb3aee81d60e2fa4, type: 3}
   healthBarPosition: {x: 180, y: 80}
-  shakeStrength: {x: 50, y: 50}
+  shakeStrength: {x: 25, y: 25}
   shakeDecaySpeed: 1
 --- !u!114 &1933557007
 MonoBehaviour:
@@ -2823,14 +2803,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
-    - target: {fileID: 2994897049414326931, guid: 1c45dcbb2c9674a41bde59e0dbb9ac23, type: 3}
-      propertyPath: maxSpeedDistance
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 2994897049414326931, guid: 1c45dcbb2c9674a41bde59e0dbb9ac23, type: 3}
-      propertyPath: stoppingDistance
-      value: 0.03125
-      objectReference: {fileID: 0}
+    - target: {fileID: 2061016463550340223, guid: 1c45dcbb2c9674a41bde59e0dbb9ac23, type: 3}
+      propertyPath: coinCounter
+      value: 
+      objectReference: {fileID: 1494422743}
     - target: {fileID: 5701903879815343290, guid: 1c45dcbb2c9674a41bde59e0dbb9ac23, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -2874,10 +2850,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 2056811726713662574, guid: 1c45dcbb2c9674a41bde59e0dbb9ac23, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1839135539}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1c45dcbb2c9674a41bde59e0dbb9ac23, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
