@@ -15,8 +15,15 @@ public class Interactable : MonoBehaviour
         HealthComponent healthComponent;
         collision.gameObject.TryGetComponent(out healthComponent);
 
-        if (characterPhysicsBody != null) OnInteractionPhysics?.Invoke(characterPhysicsBody);
-        if (healthComponent != null) OnInteractionHealth?.Invoke(healthComponent);
+        if (characterPhysicsBody != null)
+        {
+            OnInteractionPhysics?.Invoke(characterPhysicsBody);
+        }
+        
+        if (healthComponent != null)
+        {
+            OnInteractionHealth?.Invoke(healthComponent);
+        }
 
         OnInteraction?.Invoke();
     }

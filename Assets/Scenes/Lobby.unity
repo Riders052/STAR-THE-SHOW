@@ -2352,10 +2352,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhaseSpawner
   spawners:
-  - {fileID: 11400000, guid: b134410f4de81be4a90b1bd0dde1192a, type: 2}
-  - {fileID: 11400000, guid: 7852797781a61da468df57762309477b, type: 2}
-  - {fileID: 11400000, guid: aade9455ee714ae479be1030fe563d8b, type: 2}
-  - {fileID: 11400000, guid: 04bb76afbe0e0d34f89432200dd11668, type: 2}
   - {fileID: 11400000, guid: 3cda31a75f4a6ff41a45114c85be6fb7, type: 2}
   parent: {fileID: 1539620064}
   player: {fileID: 1839135545}

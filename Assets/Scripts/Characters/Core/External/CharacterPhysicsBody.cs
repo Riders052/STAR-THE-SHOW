@@ -22,12 +22,12 @@ public class CharacterPhysicsBody : MonoBehaviour
 
     void OnEnable()
     {
-        KnockbackEventBus.Subscribe((_) => { if((_.affectedLayers.value & (1 << gameObject.layer)) != 0) physics.TakeKnockback(_); });
+        KnockbackEventBus.Subscribe((_) => { if((_.affectedLayers.value & (1 << gameObject.layer)) != 0 && physics != null) physics.TakeKnockback(_); });
     }
 
-    void OnDisable()
+    void OnDestroy()
     {
-        KnockbackEventBus.Unsubscribe((_) => { if ((_.affectedLayers.value & (1 << gameObject.layer)) != 0) physics.TakeKnockback(_); });
+        KnockbackEventBus.Unsubscribe((_) => { if ((_.affectedLayers.value & (1 << gameObject.layer)) != 0 && physics != null) physics.TakeKnockback(_); });
     }
 
     // Update is called once per frame
