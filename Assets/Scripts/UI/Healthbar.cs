@@ -1,44 +1,59 @@
-using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 [DisallowMultipleComponent]
+[RequireComponent(typeof(RectTransform))]
+[RequireComponent(typeof(Image))]
 public class Healthbar : MonoBehaviour
 {
     public HealthComponent trackedHealthComponent;
     public EventBus<DamageTakenEvent> DamageTakenEventBus;
-    public Vector2 offset;
-    public float currentHealthFontSize;
 
-    TextMeshProUGUI text;
     RectTransform rectTransform;
+    Image image;
+    public Sprite[] healthSprites;
+    public Vector2 healthBarPosition;
 
     float shakeAmount;
-    public float shakeStrength;
+    public Vector2 shakeStrength;
     public float shakeDecaySpeed;
     void Awake()
     {
-        text = GetComponent<TextMeshProUGUI>();
         rectTransform = GetComponent<RectTransform>();
+        image = GetComponent<Image>();
     }
 
     void OnEnable()
     {
-        DamageTakenEventBus?.Subscribe((_) => {ShakeOnDamage(_);});
+        DamageTakenEventBus?.Subscribe(ShakeOnDamage);
     }
 
     void OnDisable()
     {
-        DamageTakenEventBus?.Unsubscribe((_) => { ShakeOnDamage(_); });
+        DamageTakenEventBus?.Unsubscribe(ShakeOnDamage);
     }
 
     // Update is called once per frame
     void Update()
     {
-        text.text = $"<size={currentHealthFontSize}>{trackedHealthComponent.Health.Current}</size>/{trackedHealthComponent.Health.Max}";
+        Vector2 shakeVector =
+            new Vector2(
+                Random.Range(-shakeStrength.x / 2f, shakeStrength.x / 2f),
+                Random.Range(-shakeStrength.y / 2f, shakeStrength.y / 2f)
+            );
 
-        rectTransform.position = Camera.main.WorldToScreenPoint(trackedHealthComponent.transform.position + (Vector3)offset) + Vector3.up * shakeAmount * Random.Range(-1, 1) * shakeStrength;
+        rectTransform.anchoredPosition = healthBarPosition + shakeVector * shakeAmount;
+        
+        if((int)trackedHealthComponent.Health.Current - 1 >= 0)
+        {
+            image.sprite = healthSprites[(int)trackedHealthComponent.Health.Current - 1];
+        }
+        else
+        {
+            image.color = new Color(image.color.r, image.color.g, image.color.b, Mathf.Max(0, image.color.a - Time.deltaTime));
+        }
 
-        shakeAmount = Mathf.Max(0, shakeAmount - Time.deltaTime * 2);
+        shakeAmount = Mathf.Max(0, shakeAmount - Time.deltaTime * shakeDecaySpeed);
     }
 
     public void ShakeOnDamage(DamageTakenEvent damageTakenEvent)
