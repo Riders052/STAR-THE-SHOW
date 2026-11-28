@@ -14,31 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Environment::RandomBulletSpawner
   Bullet: {fileID: 353897486894400820, guid: 54154b3e2bde69d4490cc8a42ee58b8b, type: 3}
   WarningImage: {fileID: 2263541961858384818, guid: c8a5a398c3ff1314ebce24eb9fd19148, type: 3}
-  warningRotationCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 2
-      outSlope: 2
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 1
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  bulletSpeed: 5
+  bulletSpeed: 2.5
   bulletsAmount: 10
   warnTime: 1
   bulletsTimeCurve:
@@ -47,17 +23,17 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 0
       value: 1
-      inSlope: -0.7
-      outSlope: -0.7
+      inSlope: -0.5
+      outSlope: -0.5
       tangentMode: 34
       weightedMode: 0
       inWeight: 0
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 1
-      value: 0.3
-      inSlope: -0.7
-      outSlope: -0.7
+      value: 0.5
+      inSlope: -0.5
+      outSlope: -0.5
       tangentMode: 34
       weightedMode: 0
       inWeight: 0.33333334

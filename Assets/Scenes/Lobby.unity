@@ -491,7 +491,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &324669948
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1349,7 +1349,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &717607391
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2356,7 +2356,7 @@ MonoBehaviour:
   parent: {fileID: 1539620064}
   player: {fileID: 1839135545}
   displayPhaseGizmo: 0
-  phasesPast: 5
+  phasesPast: 0
   spawnArea: {x: 5.25, y: 2.2}
   Coin: {fileID: 353897486894400820, guid: 1391cd39d52dcc84384f2c04d2e2b939, type: 3}
   coinsAmount: 2
@@ -2839,13 +2839,21 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 2994897049414326931, guid: 1c45dcbb2c9674a41bde59e0dbb9ac23, type: 3}
+      propertyPath: maxSpeedDistance
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2994897049414326931, guid: 1c45dcbb2c9674a41bde59e0dbb9ac23, type: 3}
+      propertyPath: stoppingDistance
+      value: 0.03125
+      objectReference: {fileID: 0}
     - target: {fileID: 5701903879815343290, guid: 1c45dcbb2c9674a41bde59e0dbb9ac23, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5701903879815343290, guid: 1c45dcbb2c9674a41bde59e0dbb9ac23, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.2
+      value: -1
       objectReference: {fileID: 0}
     - target: {fileID: 5701903879815343290, guid: 1c45dcbb2c9674a41bde59e0dbb9ac23, type: 3}
       propertyPath: m_LocalPosition.z
