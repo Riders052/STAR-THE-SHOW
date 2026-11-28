@@ -4,7 +4,8 @@
     "references": [
         "GUID:532cb080a189a024dab9c797682ad4b7",
         "GUID:0b1afb27ef02a574abe3c04b6d639bd9",
-        "GUID:5bdd3223662b7124194d13b6cddc648a"
+        "GUID:5bdd3223662b7124194d13b6cddc648a",
+        "GUID:5dc8a7910a218ad4bad2d838fe19d7d5"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

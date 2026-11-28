@@ -24,7 +24,7 @@ public class GameDebugger : MonoBehaviour
 
         if (input.actions["StopAttacks"].WasPressedThisFrame() && phaseSpawner.PhasesCoroutine() != null)
         {
-            phaseInterruptedEventBus.Raise(phaseSpawner.phasesPast);
+            phaseInterruptedEventBus.Raise(phaseSpawner.playerProgressConfig.playerProgress.currPhase);
         }
 
         if (input.actions["OpenMenu"].WasPressedThisFrame())

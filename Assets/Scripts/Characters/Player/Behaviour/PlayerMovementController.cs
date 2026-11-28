@@ -7,10 +7,7 @@ public class PlayerMovementController : MonoBehaviour
     CharacterPhysicsBody body;
     PlayerInputReceiver inputReceiver;
 
-    public float moveSpeed;
-    public float stoppingDistance;
-    public float maxSpeedDistance;
-    public float stoppingSpeed;
+    public PlayerMovementConfig playerMovementConfig;
 
     public PlayerIntent intent = new PlayerIntent();
 
@@ -34,7 +31,7 @@ public class PlayerMovementController : MonoBehaviour
     {
         Vector2 toMouse = intent.mousePosition - intent.myPosition;
 
-        Vector2 moveVel = toMouse.magnitude >= stoppingDistance ? toMouse.normalized * moveSpeed * Mathf.InverseLerp(stoppingDistance, maxSpeedDistance, toMouse.magnitude) : Vector2.zero;
+        Vector2 moveVel = toMouse.magnitude >= playerMovementConfig.stoppingDistance ? toMouse.normalized * playerMovementConfig.moveSpeed * playerMovementConfig.speedupCurve.Evaluate(Mathf.InverseLerp(playerMovementConfig.stoppingDistance, playerMovementConfig.maxSpeedDistance, toMouse.magnitude)) : Vector2.zero;
 
         if(moveVel != Vector2.zero)
         {
@@ -42,7 +39,7 @@ public class PlayerMovementController : MonoBehaviour
         }
         else
         {
-            body.physics.locomotionVelocity.DecayVelocity(stoppingSpeed * Time.fixedDeltaTime);
+            body.physics.locomotionVelocity.DecayVelocity(playerMovementConfig.stoppingSpeed * Time.fixedDeltaTime);
         }
     }
 }

@@ -4,6 +4,9 @@ using UnityEngine.Events;
 
 public class PhaseSpawner : MonoBehaviour
 {
+    [Header("Progress saving")]
+    public PlayerProgressConfig playerProgressConfig;
+
     [Header("Phase list")]
     public BulletSpawner[] phases;
 
@@ -11,7 +14,6 @@ public class PhaseSpawner : MonoBehaviour
     public Transform player;
 
     public int displayPhaseGizmo;
-    public int phasesPast;
 
     [Header("Phase settings")]
     public Vector2 spawnArea;
@@ -68,14 +70,14 @@ public class PhaseSpawner : MonoBehaviour
 
         while (true)
         {
-            phaseStartedEventBus.Raise(phasesPast);
+            phaseStartedEventBus.Raise(playerProgressConfig.playerProgress.currPhase);
 
             yield return phases[phaseIndex].SpawnBullets(transform, spawnArea, this, parent, player);
 
             phaseIndex = (phaseIndex + 1) % phases.Length;
-            phasesPast++;
+            playerProgressConfig.playerProgress.currPhase++;
 
-            phaseEndedEventBus.Raise(phasesPast);
+            phaseEndedEventBus.Raise(playerProgressConfig.playerProgress.currPhase);
 
             yield return new WaitForSeconds(1);
         }

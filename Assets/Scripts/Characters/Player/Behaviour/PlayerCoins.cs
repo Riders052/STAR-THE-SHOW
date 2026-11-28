@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class PlayerCoins : MonoBehaviour
 {
-    public int coins;
+    public PlayerProgressConfig playerProgressConfig;
     public VoidEventBus CoinCollectedEventBus;
     public TextMeshProUGUI coinCounter;
 
@@ -19,7 +19,7 @@ public class PlayerCoins : MonoBehaviour
 
     public void AddCoin()
     {
-        coins++;
-        coinCounter.text = coins.ToString();
+        playerProgressConfig.playerProgress.coins++;
+        coinCounter.text = playerProgressConfig.playerProgress.coins.ToString();
     }
 }
