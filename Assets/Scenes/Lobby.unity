@@ -226,7 +226,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 1.5, z: 0}
-  m_LocalScale: {x: 26, y: 1, z: 1}
+  m_LocalScale: {x: 6, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 478129085}
@@ -1219,8 +1219,8 @@ Transform:
   m_GameObject: {fileID: 699225579}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.1875, y: -0.25, z: 0}
-  m_LocalScale: {x: 1.001, y: 14.5, z: 1}
+  m_LocalPosition: {x: 3.1875, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 3.2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 478129085}
@@ -1750,6 +1750,7 @@ MonoBehaviour:
   Menu: {fileID: 293534270}
   parent: {fileID: 1539620063}
   phaseSpawner: {fileID: 1866878115}
+  phaseInterruptedEventBus: {fileID: 0}
 --- !u!4 &1402301784
 Transform:
   m_ObjectHideFlags: 0
@@ -1962,8 +1963,8 @@ Transform:
   m_GameObject: {fileID: 1619077401}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.1875, y: -0.25, z: 0}
-  m_LocalScale: {x: 1.001, y: 14.5, z: 1}
+  m_LocalPosition: {x: -3.1875, y: 0.00000023841858, z: 0}
+  m_LocalScale: {x: 1.001, y: 3.2005405, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 478129085}
@@ -2317,6 +2318,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1866878114}
   - component: {fileID: 1866878115}
+  - component: {fileID: 1866878116}
   m_Layer: 0
   m_Name: PhaseSpawner
   m_TagString: Untagged
@@ -2351,17 +2353,58 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e6eee1dc2ac0fe740ba169436e9c51d5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhaseSpawner
-  spawners:
+  phases:
+  - {fileID: 11400000, guid: b134410f4de81be4a90b1bd0dde1192a, type: 2}
+  - {fileID: 11400000, guid: 7852797781a61da468df57762309477b, type: 2}
+  - {fileID: 11400000, guid: aade9455ee714ae479be1030fe563d8b, type: 2}
+  - {fileID: 11400000, guid: 04bb76afbe0e0d34f89432200dd11668, type: 2}
   - {fileID: 11400000, guid: 3cda31a75f4a6ff41a45114c85be6fb7, type: 2}
   parent: {fileID: 1539620064}
   player: {fileID: 1839135545}
   displayPhaseGizmo: 0
   phasesPast: 0
   spawnArea: {x: 5.25, y: 2.2}
+  phaseStartedEventBus: {fileID: 11400000, guid: a9a5c856a05c8dd418e24172647b94c2, type: 2}
+  phaseInterruptedEventBus: {fileID: 11400000, guid: eb6595c385cea0e4cab840954a951ac0, type: 2}
+  phaseEndedEventBus: {fileID: 11400000, guid: f93ca2dc806a2cb42b56886218d65d81, type: 2}
+  OnPhaseStarted:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1866878116}
+        m_TargetAssemblyTypeName: CoinSpawner, Game.Environment
+        m_MethodName: SpawnCoins
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  OnPhaseCompleted:
+    m_PersistentCalls:
+      m_Calls: []
+  OnPhaseInterrupted:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &1866878116
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1866878113}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 060c96f0cdc757f4c8c4d44d840dd9cd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Environment::CoinSpawner
   Coin: {fileID: 353897486894400820, guid: 1391cd39d52dcc84384f2c04d2e2b939, type: 3}
-  coinsAmount: 2
+  coinsAmount: 0
   coinsPerPhase: 3
-  coinSpawnArea: {x: 4.25, y: 2}
+  coinsStartPhase: 5
+  coinSpawnArea: {x: 5, y: 2}
 --- !u!1 &1867800382
 GameObject:
   m_ObjectHideFlags: 0
@@ -2391,7 +2434,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: -1.875, z: 0}
-  m_LocalScale: {x: 26, y: 1, z: 1}
+  m_LocalScale: {x: 6, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 478129085}
