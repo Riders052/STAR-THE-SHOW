@@ -4,22 +4,20 @@ using UnityEngine;
 public class PlayerCoins : MonoBehaviour
 {
     public PlayerProgressConfig playerProgressConfig;
-    public VoidEventBus CoinCollectedEventBus;
-    public TextMeshProUGUI coinCounter;
+    public EventBus<int> CoinCollectedEventBus;
 
     void OnEnable()
     {
-        CoinCollectedEventBus?.Subscribe(() => { AddCoin(); });
+        CoinCollectedEventBus?.Subscribe(ChangeCoinsAmount);
     }
 
     void OnDisable()
     {
-        CoinCollectedEventBus?.Unsubscribe(() => { AddCoin(); });
+        CoinCollectedEventBus?.Unsubscribe(ChangeCoinsAmount);
     }
 
-    public void AddCoin()
+    public void ChangeCoinsAmount(int amount)
     {
-        playerProgressConfig.playerProgress.coins++;
-        coinCounter.text = playerProgressConfig.playerProgress.coins.ToString();
+        playerProgressConfig.playerProgress.coins += amount;
     }
 }
