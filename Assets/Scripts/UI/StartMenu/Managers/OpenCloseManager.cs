@@ -43,7 +43,7 @@ public class OpenCloseManager : MonoBehaviour
         
         yield return null; 
 
-        Camera.main.GetComponent<AudioListener>().enabled = true;
+        //Camera.main.GetComponent<AudioListener>().enabled = true;
 
         startMenu.SetActive(false);
         Time.timeScale = 1f;
