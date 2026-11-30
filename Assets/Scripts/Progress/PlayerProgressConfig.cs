@@ -4,7 +4,6 @@ using UnityEngine;
 [Serializable]
 public struct PlayerProgress
 {
-
     public int currPhase;
     public int coins;
 
