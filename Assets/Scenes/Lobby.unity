@@ -3317,6 +3317,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1714191562}
+  - component: {fileID: 1714191563}
   m_Layer: 0
   m_Name: GameInitializer
   m_TagString: Untagged
@@ -3339,7 +3340,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1754336237}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+<<<<<<< HEAD
 >>>>>>> 04a9105 (Создан инициализатор прогресса)
+=======
+--- !u!114 &1714191563
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1714191561}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40030f022b4882045a0d7b088bd538c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Progress::ProgressInitializer
+  progress: {fileID: 11400000, guid: f727e92e59ba1704fbd3f92077dc1310, type: 2}
+>>>>>>> f5a5e3b (Изменена папочная структура UI)
 --- !u!1 &1754336236
 >>>>>>> 4692483 (Исправлен баг в HealthComponent)
 GameObject:
