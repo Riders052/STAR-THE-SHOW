@@ -55,12 +55,11 @@ public class OpenCloseManager : MonoBehaviour
     {
         yield return StartCoroutine(Dark());
 
-        Debug.Log("A");
         menuCamera.gameObject.SetActive(true);
 
         yield return StartCoroutine(scenesLoaderManager.GetComponent<ScenesLoaderManager>().UploadScene(sceneName));
 
-        Debug.Log("B");
+        Cursor.visible = true;
 
         menuEventSystem.SetActive(true);
         menuGlobalLight.SetActive(true);
