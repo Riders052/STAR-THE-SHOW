@@ -37,6 +37,6 @@ public class MainScreen : MonoBehaviour
 
     public void NewGame()
     {
-        StartCoroutine(openCloseManager.GetComponent<OpenCloseManager>().OpenGame(startMenu.gameObject));       
+        StartCoroutine(openCloseManager.GetComponent<OpenCloseManager>().OpenGame());       
     }
 }

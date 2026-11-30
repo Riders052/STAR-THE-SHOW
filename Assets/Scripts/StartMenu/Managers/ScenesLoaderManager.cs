@@ -14,34 +14,58 @@ public class ScenesLoaderManager : MonoBehaviour
         {
             if(!isLoad) 
             {
-                yield return StartCoroutine(Load(sceneName));
+                yield return StartCoroutine(Load(sceneName, mode));
             }
         }
         else
         {
             if(!isLoad) 
             {
-                SceneManager.LoadScene(sceneName, LoadSceneMode.Single);
+                yield return StartCoroutine(Load(sceneName, mode));
             }
         }
 
         yield return null;
     } 
 
-    public void UploadScene(string sceneName)
+    public IEnumerator UploadScene(string sceneName)
     {
-        if(SceneManager.GetSceneByName(sceneName).isLoaded)
+        if(SceneManager.GetSceneByName(sceneName).isLoaded && !isLoad)
         {
-            SceneManager.UnloadSceneAsync(sceneName);
+            yield return StartCoroutine(Upload(sceneName));
         }
+
+        yield return null;
     }
 
-    private IEnumerator Load(string sceneName)
+    private IEnumerator Load(string sceneName, bool mode)
     {
         isLoad = true;
-        AsyncOperation load = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
+        AsyncOperation load;
+
+        if(mode)
+        {
+            load = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
+        }
+        else
+        {
+            load = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Single);
+        }
 
         if(!load.isDone)
+        {
+            yield return null;
+        }
+
+        isLoad = false;
+    }
+
+    private IEnumerator Upload(string sceneName)
+    {
+        isLoad = true;
+        AsyncOperation upload = SceneManager.UnloadSceneAsync(sceneName);
+
+        if(!upload.isDone)
         {
             yield return null;
         }
