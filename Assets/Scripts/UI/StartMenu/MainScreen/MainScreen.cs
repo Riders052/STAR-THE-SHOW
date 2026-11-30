@@ -1,12 +1,8 @@
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro;
-using System.Collections;
 
 public class MainScreen : MonoBehaviour
 {
-    [SerializeField] private Button newGame, settings, exit;
-
     [SerializeField] private Image dark;
 
     [SerializeField] private Canvas settingsMenu, startMenu;
@@ -18,9 +14,6 @@ public class MainScreen : MonoBehaviour
 
     void Start()
     {
-        newGame.onClick.AddListener(NewGame);
-        settings.onClick.AddListener(OpenSettings);
-
         Cursor.SetCursor(cursor, Vector2.zero, CursorMode.ForceSoftware);
 
         if (ColorUtility.TryParseHtmlString("#f39120", out Color color))
@@ -38,5 +31,10 @@ public class MainScreen : MonoBehaviour
     public void NewGame()
     {
         StartCoroutine(openCloseManager.GetComponent<OpenCloseManager>().OpenGame());       
+    }
+
+    public void Exit()
+    {
+        Application.Quit();
     }
 }
