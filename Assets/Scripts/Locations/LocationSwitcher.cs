@@ -2,12 +2,11 @@ using UnityEngine;
 
 public class LocationSwitcher : MonoBehaviour
 {
-    public Location location;
     public LocationSwitchingConfig locationSwitchingConfig;
 
     public LocationSwitchEventBus locationSwitchEventBus;
 
-    public void SwitchLocation()
+    public void SwitchLocation(Location location)
     {
         locationSwitchEventBus.Raise(new LocationSwitchEvent
         {

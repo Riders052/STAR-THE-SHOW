@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Environment::RandomBulletSpawner
   Bullet: {fileID: 353897486894400820, guid: 54154b3e2bde69d4490cc8a42ee58b8b, type: 3}
   WarningImage: {fileID: 2263541961858384818, guid: c8a5a398c3ff1314ebce24eb9fd19148, type: 3}
-  bulletSpeed: 2.5
+  bulletSpeed: 5
   bulletsAmount: 10
   warnTime: 1
   bulletsTimeCurve:
