@@ -1141,6 +1141,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OpenCloseShop
   animator: {fileID: 1825200480}
   shop: {fileID: 1825200477}
+  playerProgressConfig: {fileID: 0}
 --- !u!212 &553421708
 SpriteRenderer:
   serializedVersion: 2
@@ -2262,6 +2263,7 @@ MonoBehaviour:
   screenItems:
   - {fileID: 1494422741}
   - {fileID: 717607390}
+  - {fileID: 525869493}
   canvasGroup: {fileID: 1977878253}
 --- !u!1 &930520401
 GameObject:
@@ -3695,7 +3697,7 @@ Animator:
   m_Avatar: {fileID: 0}
   m_Controller: {fileID: 9100000, guid: 63449274de9543046a0200f19e0f2953, type: 2}
   m_CullingMode: 0
-  m_UpdateMode: 0
+  m_UpdateMode: 2
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
