@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc69c17628130d04db3694a8ed3a03c3, type: 3}
+  m_Name: Snow Location
+  m_EditorClassIdentifier: Assembly-CSharp::Location
+  exitButtonSprite: {fileID: 8989401756717578628, guid: 89d22f37fd5496241af7899bec81dae7, type: 3}
+  healthbarSprites:
+  - {fileID: -1470673870, guid: afd61b341e66afa478f41d476080e020, type: 3}
+  - {fileID: 522854483, guid: afd61b341e66afa478f41d476080e020, type: 3}
+  - {fileID: 4499942353746797261, guid: afd61b341e66afa478f41d476080e020, type: 3}
+  stageSprite: {fileID: 5875038362160349911, guid: 9d3eabdc513166d4596d534d811c4f76, type: 3}
+  bulletStraightSprite: {fileID: -1958204829520146152, guid: aab89d891fe47bf4db834760f01ecd09, type: 3}
+  bulletSeekerSprite: {fileID: 9161368033756750581, guid: 20ebb9b7c2a919d4bae42389dc948980, type: 3}
+  hazardSprite: {fileID: -9084368386751432261, guid: a119274f4c7da1648936d02b4476ba63, type: 3}
