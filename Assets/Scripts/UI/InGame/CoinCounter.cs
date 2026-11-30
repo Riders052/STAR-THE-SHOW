@@ -4,7 +4,7 @@ using UnityEngine;
 [RequireComponent(typeof(TextMeshProUGUI))]
 public class CoinCounter : MonoBehaviour
 {
-    public PlayerProgress playerProgress;
+    public PlayerProgressConfig playerProgress;
 
     TextMeshProUGUI text;
 
@@ -15,6 +15,6 @@ public class CoinCounter : MonoBehaviour
 
     void Update()
     {
-        text.text = playerProgress.coins.ToString();
+        text.text = playerProgress.playerProgress.coins.ToString();
     }
 }
