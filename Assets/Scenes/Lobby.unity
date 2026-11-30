@@ -573,7 +573,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 216796896}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 11400000, guid: f46f55f5f3e87f54a90047cfc4ca47f7, type: 2}
+        m_TargetAssemblyTypeName: Item, Game.Characters.Player
+        m_MethodName: Purchase
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &216796896
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1888,6 +1900,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShopTextChanger
   tmp_text: {fileID: 2088189570}
+--- !u!1 &688961309 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2056811726713662574, guid: 1c45dcbb2c9674a41bde59e0dbb9ac23, type: 3}
+  m_PrefabInstance: {fileID: 6621439134974299091}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &699225579
 GameObject:
   m_ObjectHideFlags: 0
@@ -3374,7 +3391,7 @@ GameObject:
   - component: {fileID: 1545174056}
   - component: {fileID: 1545174060}
   m_Layer: 5
-  m_Name: HelthButton
+  m_Name: HealthButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3459,9 +3476,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 675559774}
-        m_TargetAssemblyTypeName: HealthButton, Game.Shop
-        m_MethodName: 
+      - m_Target: {fileID: 11400000, guid: ae34b5f0375c5544dbb31db776357b2a, type: 2}
+        m_TargetAssemblyTypeName: Item, Game.Characters.Core
+        m_MethodName: Purchase
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3934,7 +3951,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5145622957594060107, guid: 1c45dcbb2c9674a41bde59e0dbb9ac23, type: 3}
   m_PrefabInstance: {fileID: 6621439134974299091}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 688961309}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 486a746564094b6458ce07d8701ff90e, type: 3}
@@ -3945,6 +3962,48 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5701903879815343290, guid: 1c45dcbb2c9674a41bde59e0dbb9ac23, type: 3}
   m_PrefabInstance: {fileID: 6621439134974299091}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1839135552
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 688961309}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 54465186f3af93540a19265b67822101, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Characters.Core::HealPurchaseListener
+  healPurchasedEventBus: {fileID: 11400000, guid: 1a7229e585c237f46b3a2ada68e21b86, type: 2}
+--- !u!114 &1839135553
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 688961309}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66bd1d2fefe98b04c8c4a30e71f64acc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Characters.Player::MovementSpeedupListener
+  playerMovementConfig: {fileID: 11400000, guid: 1fda2b40f9336e44498c920ff13030de, type: 2}
+  speedupEventBus: {fileID: 11400000, guid: 0730d297289835f41b97b1119051642e, type: 2}
+--- !u!114 &1839135554
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 688961309}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b20bb678fbf184a4ca4b7fabf00fa66c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Characters.Player::PlayerMovementInitializer
+  playerMovementConfig: {fileID: 11400000, guid: 1fda2b40f9336e44498c920ff13030de, type: 2}
+  startMoveSpeed: 3
+  startStopSpeed: 5
 --- !u!1 &1866878113
 GameObject:
   m_ObjectHideFlags: 0
@@ -3962,7 +4021,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1866878114
 Transform:
   m_ObjectHideFlags: 0
@@ -4702,6 +4761,54 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4236194543037793337, guid: 329679b4c365e6b499ede9d37c5c3126, type: 3}
+      propertyPath: horizontalStretch.m_Curve.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4236194543037793337, guid: 329679b4c365e6b499ede9d37c5c3126, type: 3}
+      propertyPath: horizontalStretch.m_Curve.Array.data[1].time
+      value: 0.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 4236194543037793337, guid: 329679b4c365e6b499ede9d37c5c3126, type: 3}
+      propertyPath: horizontalStretch.m_Curve.Array.data[2].time
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4236194543037793337, guid: 329679b4c365e6b499ede9d37c5c3126, type: 3}
+      propertyPath: horizontalStretch.m_Curve.Array.data[1].value
+      value: 1.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 4236194543037793337, guid: 329679b4c365e6b499ede9d37c5c3126, type: 3}
+      propertyPath: horizontalStretch.m_Curve.Array.data[2].value
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4236194543037793337, guid: 329679b4c365e6b499ede9d37c5c3126, type: 3}
+      propertyPath: horizontalStretch.m_Curve.Array.data[1].inSlope
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4236194543037793337, guid: 329679b4c365e6b499ede9d37c5c3126, type: 3}
+      propertyPath: horizontalStretch.m_Curve.Array.data[2].inSlope
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4236194543037793337, guid: 329679b4c365e6b499ede9d37c5c3126, type: 3}
+      propertyPath: horizontalStretch.m_Curve.Array.data[1].outSlope
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4236194543037793337, guid: 329679b4c365e6b499ede9d37c5c3126, type: 3}
+      propertyPath: horizontalStretch.m_Curve.Array.data[2].inWeight
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4236194543037793337, guid: 329679b4c365e6b499ede9d37c5c3126, type: 3}
+      propertyPath: horizontalStretch.m_Curve.Array.data[2].outSlope
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4236194543037793337, guid: 329679b4c365e6b499ede9d37c5c3126, type: 3}
+      propertyPath: horizontalStretch.m_Curve.Array.data[1].outWeight
+      value: 0.33333334
+      objectReference: {fileID: 0}
+    - target: {fileID: 4236194543037793337, guid: 329679b4c365e6b499ede9d37c5c3126, type: 3}
+      propertyPath: horizontalStretch.m_Curve.Array.data[2].outWeight
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4391134786115464441, guid: 329679b4c365e6b499ede9d37c5c3126, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -5251,7 +5358,16 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2056811726713662574, guid: 1c45dcbb2c9674a41bde59e0dbb9ac23, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1839135552}
+    - targetCorrespondingSourceObject: {fileID: 2056811726713662574, guid: 1c45dcbb2c9674a41bde59e0dbb9ac23, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1839135553}
+    - targetCorrespondingSourceObject: {fileID: 2056811726713662574, guid: 1c45dcbb2c9674a41bde59e0dbb9ac23, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1839135554}
   m_SourcePrefab: {fileID: 100100000, guid: 1c45dcbb2c9674a41bde59e0dbb9ac23, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
