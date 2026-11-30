@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Characters.Player::PlayerMovementConfig
   moveSpeed: 3
   stoppingDistance: 0.125
-  maxSpeedDistance: 1
+  maxSpeedDistance: 0.5
   stoppingSpeed: 5
   speedupCurve:
     serializedVersion: 2
