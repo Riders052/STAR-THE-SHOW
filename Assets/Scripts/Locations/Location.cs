@@ -3,9 +3,13 @@ using UnityEngine;
 [Serializable]
 public struct LocationData
 {
+    [Header("Info")]
+    public string name;
+
     [Header("UI")]
     public Sprite exitButtonSprite;
     public Sprite[] healthbarSprites;
+    public Sprite locationRevealAnimation;
 
     [Header("Environment")]
     public Sprite stageSprite;

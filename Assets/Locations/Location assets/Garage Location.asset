@@ -13,11 +13,13 @@ MonoBehaviour:
   m_Name: Garage Location
   m_EditorClassIdentifier: Assembly-CSharp::Location
   data:
+    name: "\u042D\u043A\u0440\u0430\u043D\u043A\u0430"
     exitButtonSprite: {fileID: -8020002846839365285, guid: fbcbf97386e6a8148a156cde2333a004, type: 3}
     healthbarSprites:
     - {fileID: -22881655, guid: 643b2ad692a826846b5f27f7628c52f1, type: 3}
     - {fileID: 598801260, guid: 643b2ad692a826846b5f27f7628c52f1, type: 3}
     - {fileID: 6488046702586361245, guid: 643b2ad692a826846b5f27f7628c52f1, type: 3}
+    locationRevealAnimation: {fileID: 5550837092166453055, guid: 71d507d98ed8ebb4ab529a95f4450f15, type: 3}
     stageSprite: {fileID: 3500446970079045336, guid: ec40c0aea8367ba4eb83326d143d9c1f, type: 3}
     bulletStraightSprite: {fileID: -991465864685405328, guid: 0939d204805407147888ce2466341a74, type: 3}
     bulletSeekerSprite: {fileID: -7956329053249151715, guid: fe718a29e8c4fbb4aa46fdd08c375510, type: 3}

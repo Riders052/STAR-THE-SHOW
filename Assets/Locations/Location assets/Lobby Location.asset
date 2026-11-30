@@ -13,11 +13,13 @@ MonoBehaviour:
   m_Name: Lobby Location
   m_EditorClassIdentifier: Assembly-CSharp::Location
   data:
+    name: "\u041B\u043E\u0431\u0431\u0438"
     exitButtonSprite: {fileID: -8311642838405964241, guid: 2b1405219a0f7ce4290757f772a4f022, type: 3}
     healthbarSprites:
     - {fileID: 423439682, guid: 6f9f3ba8bf44741448ce7a67868a04de, type: 3}
     - {fileID: -60969333, guid: 6f9f3ba8bf44741448ce7a67868a04de, type: 3}
     - {fileID: 1482957438793703598, guid: 6f9f3ba8bf44741448ce7a67868a04de, type: 3}
+    locationRevealAnimation: {fileID: 0}
     stageSprite: {fileID: 5875038362160349911, guid: 9d3eabdc513166d4596d534d811c4f76, type: 3}
     bulletStraightSprite: {fileID: 0}
     bulletSeekerSprite: {fileID: 0}

@@ -1,7 +1,7 @@
 using UnityEngine;
 
 [RequireComponent(typeof(CharacterPhysicsBody))]
-public class PlayerSeeker : MonoBehaviour
+public class PlayerSeeker : Bullet
 {
     CharacterPhysicsBody body;
     public Transform Player;
@@ -11,7 +11,11 @@ public class PlayerSeeker : MonoBehaviour
     void Awake()
     {
         body = GetComponent<CharacterPhysicsBody>();
-        Player = GameObject.Find("Player").transform;
+    }
+
+    public override void Init(AttackContext context)
+    {
+        Player = context.player;
     }
 
     // Update is called once per frame
