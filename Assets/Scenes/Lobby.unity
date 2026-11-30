@@ -1746,7 +1746,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1817824004}
-  - {fileID: 1842769373}
   - {fileID: 765364032}
   - {fileID: 742019806}
   - {fileID: 45441055}
@@ -3471,7 +3470,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &765364032
 Transform:
   m_ObjectHideFlags: 0
@@ -3488,6 +3487,7 @@ Transform:
   - {fileID: 97032309}
   - {fileID: 652154734}
   - {fileID: 1836295541}
+  - {fileID: 1842769373}
   m_Father: {fileID: 478129085}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &818191587
@@ -5665,7 +5665,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1323709638}
-  - {fileID: 2102410511}
   - {fileID: 1770775021}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -6264,7 +6263,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1842769373}
   m_Layer: 0
-  m_Name: Bounds0
+  m_Name: Bounds
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6278,7 +6277,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1842769372}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -6287,7 +6286,7 @@ Transform:
   - {fileID: 1857062435}
   - {fileID: 54876974}
   - {fileID: 1094104530}
-  m_Father: {fileID: 478129085}
+  m_Father: {fileID: 765364032}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1857062434
 GameObject:
@@ -7069,6 +7068,34 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &2039042600 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2142923056796282713, guid: 1c45dcbb2c9674a41bde59e0dbb9ac23, type: 3}
+  m_PrefabInstance: {fileID: 6621439134974299091}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2039042605
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2039042600}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a46ad80ce5752d4fb4afb4706775bda, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerSteps
+  audioSource: {fileID: 2102410512}
+  steps:
+  - {fileID: 8300000, guid: 72ad2fd71900b36408ab537fa1f3155e, type: 3}
+  - {fileID: 8300000, guid: a8edc447b13740a4cb50679b8168216b, type: 3}
+  - {fileID: 8300000, guid: a04836150a8e6d74586823622605fd31, type: 3}
+  basePitch: 1
+  minPitch: -0.5
+  maxPitch: 0.5
+  baseVolume: 0.0625
+  minVolume: -0.00625
+  maxVolume: 0.00625
 --- !u!1 &2041245031
 GameObject:
   m_ObjectHideFlags: 0
@@ -7596,7 +7623,7 @@ GameObject:
   - component: {fileID: 2102410511}
   - component: {fileID: 2102410512}
   m_Layer: 0
-  m_Name: STEPS
+  m_Name: StepsAudioSource
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7615,7 +7642,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1662685737}
+  m_Father: {fileID: 1839135545}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!82 &2102410512
 AudioSource:
@@ -7628,9 +7655,9 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 8876346223349559560, guid: 1b11ab1b67b76424aa09364fa36df0b1, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: f31c00e2edf2c7e4798d86ae6bc150c3, type: 3}
+  m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 1
+  m_Volume: 0.25
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -8004,6 +8031,10 @@ PrefabInstance:
       propertyPath: OnStop.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgument
       value: 
       objectReference: {fileID: 2102410512}
+    - target: {fileID: 3637524817865060522, guid: 1c45dcbb2c9674a41bde59e0dbb9ac23, type: 3}
+      propertyPath: maxWalkingSpeed
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5145622957594060107, guid: 1c45dcbb2c9674a41bde59e0dbb9ac23, type: 3}
       propertyPath: OnDeath.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -8058,8 +8089,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 5701903879815343290, guid: 1c45dcbb2c9674a41bde59e0dbb9ac23, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2102410511}
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2142923056796282713, guid: 1c45dcbb2c9674a41bde59e0dbb9ac23, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2039042605}
   m_SourcePrefab: {fileID: 100100000, guid: 1c45dcbb2c9674a41bde59e0dbb9ac23, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
