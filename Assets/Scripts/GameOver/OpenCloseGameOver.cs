@@ -15,6 +15,7 @@ public class OpenCloseGameOver : MonoBehaviour
 
     [SerializeField] private AudioSource audioSource;
     [SerializeField] private AudioClip clip;
+    public SoundsPlayer soundsPlayer;
 
     private OpenCloseManager openCloseManager;
 
@@ -22,8 +23,7 @@ public class OpenCloseGameOver : MonoBehaviour
 
     public void GameOver()
     {
-        audioSource.clip = clip;
-        audioSource.Play();
+        soundsPlayer.NewClip(audioSource, clip);
 
         Time.timeScale = 0f;
         StartCoroutine(OpenGameOver());
