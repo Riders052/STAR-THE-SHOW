@@ -1300,7 +1300,7 @@ AudioSource:
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
-  Loop: 0
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
@@ -5121,6 +5121,8 @@ MonoBehaviour:
   - {fileID: 1494422741}
   - {fileID: 717607390}
   canvasGroup: {fileID: 1977878253}
+  audioSource: {fileID: 478129086}
+  clip: {fileID: 8300000, guid: c26f9493a509f1647b3f3428bd91bd70, type: 3}
 --- !u!1 &2140656340
 GameObject:
   m_ObjectHideFlags: 0
