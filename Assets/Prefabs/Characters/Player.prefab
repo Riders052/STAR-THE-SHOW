@@ -16,6 +16,9 @@ GameObject:
   - component: {fileID: 438768957487787075}
   - component: {fileID: 5145622957594060107}
   - component: {fileID: 2061016463550340223}
+  - component: {fileID: 1089196321470272990}
+  - component: {fileID: 2630043284434543959}
+  - component: {fileID: 2572515083078926939}
   m_Layer: 3
   m_Name: Player
   m_TagString: Untagged
@@ -137,6 +140,36 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovementController
   playerMovementConfig: {fileID: 11400000, guid: 1fda2b40f9336e44498c920ff13030de, type: 2}
+  OnStep:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: SoundsPlayer, Assembly-CSharp
+        m_MethodName: Walk
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioSource, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  OnStop:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: SoundsPlayer, Assembly-CSharp
+        m_MethodName: StopPlay
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioSource, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &438768957487787075
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -172,10 +205,34 @@ MonoBehaviour:
   HealEventBus: {fileID: 11400000, guid: 5462454f57f37ae468d4dd2692ddcf64, type: 2}
   OnTakenDamage:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: SoundsPlayer, Assembly-CSharp
+        m_MethodName: StartPlay
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioSource, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   OnDeath:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: OpenCloseGameOver, Assembly-CSharp
+        m_MethodName: GameOver
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   OnHealed:
     m_PersistentCalls:
       m_Calls: []
@@ -193,7 +250,48 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Characters.Player::PlayerCoins
   playerProgressConfig: {fileID: 11400000, guid: f727e92e59ba1704fbd3f92077dc1310, type: 2}
   CoinCollectedEventBus: {fileID: 11400000, guid: 75e6b95d62051224b95b46b56a18ea89, type: 2}
-  coinCounter: {fileID: 0}
+--- !u!114 &1089196321470272990
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2056811726713662574}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 54465186f3af93540a19265b67822101, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Characters.Core::HealPurchaseListener
+  healPurchasedEventBus: {fileID: 11400000, guid: 1a7229e585c237f46b3a2ada68e21b86, type: 2}
+--- !u!114 &2630043284434543959
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2056811726713662574}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66bd1d2fefe98b04c8c4a30e71f64acc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Characters.Player::MovementSpeedupListener
+  playerMovementConfig: {fileID: 11400000, guid: 1fda2b40f9336e44498c920ff13030de, type: 2}
+  speedupEventBus: {fileID: 11400000, guid: 0730d297289835f41b97b1119051642e, type: 2}
+--- !u!114 &2572515083078926939
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2056811726713662574}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b20bb678fbf184a4ca4b7fabf00fa66c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Characters.Player::PlayerMovementInitializer
+  playerMovementConfig: {fileID: 11400000, guid: 1fda2b40f9336e44498c920ff13030de, type: 2}
+  startMoveSpeed: 3
+  startStopSpeed: 5
 --- !u!1 &2142923056796282713
 GameObject:
   m_ObjectHideFlags: 0
@@ -275,7 +373,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -8215895673885744357, guid: e21f3b396c991cd47a189f0dd9f8a018, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
