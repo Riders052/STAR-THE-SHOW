@@ -12,3 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 38937d63e9f13134e98501ca3648c1f6, type: 3}
   m_Name: PlayerProgressConfig
   m_EditorClassIdentifier: Game.Progress::PlayerProgressConfig
+  playerProgress:
+    currPhase: 20
+    coins: 3
