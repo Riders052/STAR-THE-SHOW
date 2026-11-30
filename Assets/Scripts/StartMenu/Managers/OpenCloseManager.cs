@@ -12,6 +12,7 @@ public class OpenCloseManager : MonoBehaviour
     [SerializeField] Camera menuCamera;
 
     [SerializeField] GameObject menuEventSystem, scenesLoaderManager, menuGlobalLight;
+    [SerializeField] GameObject startMenu;
 
     private float darkTime = 1f;
 
@@ -27,7 +28,7 @@ public class OpenCloseManager : MonoBehaviour
         StartCoroutine(StopDark());
     }
 
-    public IEnumerator OpenGame(GameObject link)
+    public IEnumerator OpenGame()
     {
         yield return StartCoroutine(Dark());
 
@@ -42,15 +43,31 @@ public class OpenCloseManager : MonoBehaviour
         
         yield return null; 
 
-        Debug.Log(Camera.main);
-        Debug.Log(Camera.main.GetComponent<AudioListener>());
-
         Camera.main.GetComponent<AudioListener>().enabled = true;
 
-        link.SetActive(false);
+        startMenu.SetActive(false);
         Time.timeScale = 1f;
         yield return StartCoroutine(StopDark());
         
+    }
+
+    public IEnumerator CloseGame(string sceneName)
+    {
+        yield return StartCoroutine(Dark());
+
+        Debug.Log("A");
+        menuCamera.gameObject.SetActive(true);
+
+        yield return StartCoroutine(scenesLoaderManager.GetComponent<ScenesLoaderManager>().UploadScene(sceneName));
+
+        Debug.Log("B");
+
+        menuEventSystem.SetActive(true);
+        menuGlobalLight.SetActive(true);
+
+        startMenu.SetActive(true);
+
+        yield return StartCoroutine(StopDark());
     }
 
     public IEnumerator Dark()

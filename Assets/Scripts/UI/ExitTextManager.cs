@@ -9,6 +9,7 @@ public class ExitTextManager : MonoBehaviour
     [SerializeField] TMP_Text text;
     [SerializeField] float coroutineTime = 3f;
     [SerializeField] float textFadeTime = 0.75f;
+    OpenCloseManager openCloseManager;
 
     private Coroutine coroutine = null;
     
@@ -47,6 +48,15 @@ public class ExitTextManager : MonoBehaviour
 
             color.a = 0f;
             text.color = color;
+        }
+    }
+
+    public void CloseGame()
+    {
+        if(GameObject.Find("OpenCloseManager"))
+        {
+            openCloseManager = GameObject.Find("OpenCloseManager").GetComponent<OpenCloseManager>();
+            openCloseManager.StartCoroutine(openCloseManager.CloseGame(gameObject.scene.name));
         }
     }
 }
