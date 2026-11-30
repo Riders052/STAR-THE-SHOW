@@ -1,3 +1,4 @@
+using System.Runtime.Serialization.Formatters;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -7,7 +8,7 @@ public class HealthComponent : MonoBehaviour
     [Header("Settings")]
     [SerializeField] float maxHealth = 10f;
     [SerializeField] float invincibleTimePerDamage = .25f;
-
+    
     public Health Health { get; private set; }
 
     [Header("Events & Event Buses")]
