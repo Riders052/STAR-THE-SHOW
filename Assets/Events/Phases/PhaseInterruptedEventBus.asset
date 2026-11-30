@@ -9,6 +9,6 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: 86f6fb9bb99a3604bb608c01b7c00ce6, type: 3}
   m_Name: PhaseInterruptedEventBus
   m_EditorClassIdentifier: Game.Environment::PhaseInterruptedEventBus

@@ -13,10 +13,5 @@ MonoBehaviour:
   m_Name: PlayerProgressConfig
   m_EditorClassIdentifier: Game.Progress::PlayerProgressConfig
   playerProgress:
-<<<<<<< HEAD
-    currPhase: 20
-    coins: 3
-=======
     currPhase: 0
     coins: 0
->>>>>>> f429479 (Создан инициализатор прогресса)

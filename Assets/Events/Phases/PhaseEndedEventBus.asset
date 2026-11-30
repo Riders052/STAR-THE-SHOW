@@ -9,6 +9,6 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: af4b35e6661013b4a886dcc48a812c71, type: 3}
+  m_Script: {fileID: 11500000, guid: e56c352d2a491a143a8412808ff26899, type: 3}
   m_Name: PhaseEndedEventBus
   m_EditorClassIdentifier: Game.Environment::PhaseEndedEventBus
