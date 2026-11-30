@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2fe9f972183c84249bbae4429733dd2d, type: 3}
   m_Name: LocationSwitchingConfig
   m_EditorClassIdentifier: Assembly-CSharp::LocationSwitchingConfig
-  locationSwitchDuration: 4
-  UIFadeOutDuration: 0.5
-  UIFadeInDuration: 0.5
+  data:
+    locationSwitchDuration: 4
+    UIFadeOutDuration: 0
+    UIFadeInDuration: 0
