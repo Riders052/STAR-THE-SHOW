@@ -11,7 +11,7 @@ public class OpenCloseShop : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if(collision.name == "Player")
+        if(collision.CompareTag("Player"))
         {
             shop.SetActive(true);
             animator.SetBool("IsOpen", true);
@@ -20,7 +20,7 @@ public class OpenCloseShop : MonoBehaviour
 
     private void OnTriggerExit2D(Collider2D collision)
     {
-        if(collision.name == "Player")
+        if(collision.CompareTag("Player"))
         {
             animator.SetBool("IsOpen", false);
         }        
