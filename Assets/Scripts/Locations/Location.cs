@@ -1,7 +1,8 @@
+using System;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "Location", menuName = "Game/Environment/New Location")]
-public class Location : ScriptableObject
+[Serializable]
+public struct LocationData
 {
     [Header("UI")]
     public Sprite exitButtonSprite;
@@ -9,9 +10,15 @@ public class Location : ScriptableObject
 
     [Header("Environment")]
     public Sprite stageSprite;
-    
+
     [Header("Attacks")]
     public Sprite bulletStraightSprite;
     public Sprite bulletSeekerSprite;
     public Sprite hazardSprite;
+}
+
+[CreateAssetMenu(fileName = "Location", menuName = "Game/Environment/Locations/New Location")]
+public class Location : ScriptableObject
+{
+    public LocationData data;
 }
