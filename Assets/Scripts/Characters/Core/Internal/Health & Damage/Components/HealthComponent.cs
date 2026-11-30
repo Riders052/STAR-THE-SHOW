@@ -19,6 +19,11 @@ public class HealthComponent : MonoBehaviour
     public UnityEvent<DamageTakenEvent> OnTakenDamage;
     public UnityEvent<DeathEvent> OnDeath;
     public UnityEvent<HealedEvent> OnHealed;
+
+    void Damage(DamageTakenEvent _) { OnTakenDamage?.Invoke(_); }
+    void Death(DeathEvent _) { OnDeath?.Invoke(_); }
+    void Heal(HealedEvent _) { OnHealed?.Invoke(_); }
+
     void Awake()
     {
         Health = new Health(maxHealth, invincibleTimePerDamage);
@@ -29,16 +34,16 @@ public class HealthComponent : MonoBehaviour
 
     void OnEnable()
     {
-        DamageEventBus?.Subscribe((_) => { OnTakenDamage?.Invoke(_); });
-        DeathEventBus?.Subscribe((_) => { OnDeath?.Invoke(_); });
-        HealEventBus?.Subscribe((_) => { OnHealed?.Invoke(_); });
+        DamageEventBus?.Subscribe(Damage);
+        DeathEventBus?.Subscribe(Death);
+        HealEventBus?.Subscribe(Heal);
     }
     
     void OnDisable()
     {
-        DamageEventBus?.Unsubscribe((_) => { OnTakenDamage?.Invoke(_); });
-        DeathEventBus?.Unsubscribe((_) => { OnDeath?.Invoke(_); });
-        HealEventBus?.Unsubscribe((_) => { OnHealed?.Invoke(_); });
+        DamageEventBus?.Unsubscribe(Damage);
+        DeathEventBus?.Unsubscribe(Death);
+        HealEventBus?.Unsubscribe(Heal);
     }
 
     public void FixedUpdate()
@@ -48,5 +53,5 @@ public class HealthComponent : MonoBehaviour
 
     public void ResetInvincibleTimer() => Health.ResetInvincibleTimer();
     public void DealDamage(float dmg) => Health.Damage(dmg);
-    public void Heal(float dmg) => Health.Heal(dmg);
+    public void Heal(float hl) => Health.Heal(hl);
 }

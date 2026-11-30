@@ -1841,6 +1841,10 @@ PrefabInstance:
       propertyPath: playerProgressConfig
       value: 
       objectReference: {fileID: 11400000, guid: f727e92e59ba1704fbd3f92077dc1310, type: 2}
+    - target: {fileID: 4004037524775370662, guid: 1c45dcbb2c9674a41bde59e0dbb9ac23, type: 3}
+      propertyPath: m_SortingOrder
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 5701903879815343290, guid: 1c45dcbb2c9674a41bde59e0dbb9ac23, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.528
