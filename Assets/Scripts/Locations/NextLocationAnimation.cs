@@ -19,6 +19,7 @@ public class NextLocationAnimation : MonoBehaviour
     public Location garageLocation;
 
     public UnityEvent OnLocationRevealed;
+    public UnityEvent OnStartSpinning;
 
     void Awake()
     {
@@ -41,6 +42,8 @@ public class NextLocationAnimation : MonoBehaviour
     }
     public IEnumerator NextLocationCoroutine(LocationSwitchEvent locationSwitchEvent)
     {
+        OnStartSpinning?.Invoke();
+
         location = locationSwitchEvent.locationData;
 
         if (locationSwitchEvent.locationData.name == snowLocation.data.name)   animator.SetTrigger("Snow");
