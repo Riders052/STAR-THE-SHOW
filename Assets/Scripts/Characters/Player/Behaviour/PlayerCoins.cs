@@ -4,7 +4,7 @@ using UnityEngine;
 public class PlayerCoins : MonoBehaviour
 {
     public PlayerProgressConfig playerProgressConfig;
-    public EventBus<int> CoinCollectedEventBus;
+    public IntEventBus CoinCollectedEventBus;
 
     void OnEnable()
     {
