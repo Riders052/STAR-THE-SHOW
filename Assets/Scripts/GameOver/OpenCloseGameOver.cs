@@ -13,12 +13,18 @@ public class OpenCloseGameOver : MonoBehaviour
 
     [SerializeField] private CanvasGroup canvasGroup;
 
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip clip;
+    public SoundsPlayer soundsPlayer;
+
     private OpenCloseManager openCloseManager;
 
     private float darkTime = 1f, itemTime = 1f;
 
     public void GameOver()
     {
+        soundsPlayer.NewClip(audioSource, clip);
+
         Time.timeScale = 0f;
         StartCoroutine(OpenGameOver());
     }

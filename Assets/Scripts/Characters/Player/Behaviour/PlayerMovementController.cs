@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 [RequireComponent(typeof(CharacterPhysicsBody))]
 [RequireComponent(typeof(PlayerInputReceiver))]
@@ -10,6 +11,8 @@ public class PlayerMovementController : MonoBehaviour
     public PlayerMovementConfig playerMovementConfig;
 
     public PlayerIntent intent = new PlayerIntent();
+
+    public UnityEvent OnStep, OnStop;
 
     void Awake()
     {
@@ -35,10 +38,12 @@ public class PlayerMovementController : MonoBehaviour
 
         if(moveVel != Vector2.zero)
         {
+            OnStep?.Invoke();
             body.physics.SetMovement(moveVel);
         }
         else
         {
+            OnStop?.Invoke();
             body.physics.locomotionVelocity.DecayVelocity(playerMovementConfig.stoppingSpeed * Time.fixedDeltaTime);
         }
     }
