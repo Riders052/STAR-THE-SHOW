@@ -53,6 +53,8 @@ public class OpenCloseManager : MonoBehaviour
 
     public IEnumerator CloseGame(string sceneName)
     {
+        Time.timeScale = 1f;
+
         yield return StartCoroutine(Dark());
 
         menuCamera.gameObject.SetActive(true);
@@ -86,9 +88,8 @@ public class OpenCloseManager : MonoBehaviour
         dark.color = color;
     }
 
-    private IEnumerator StopDark()
+    public IEnumerator StopDark()
     {
-        Debug.Log(2);
         float time = 0f;
         Color color = dark.color;
 
