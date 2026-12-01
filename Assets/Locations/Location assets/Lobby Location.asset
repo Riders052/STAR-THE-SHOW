@@ -24,3 +24,4 @@ MonoBehaviour:
     bulletStraightSprite: {fileID: 0}
     bulletSeekerSprite: {fileID: 0}
     hazardSprite: {fileID: 0}
+    backgroundMusic: {fileID: 8300000, guid: 5318165c39a16b94a908bf5f06c50154, type: 3}

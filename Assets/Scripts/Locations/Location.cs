@@ -18,6 +18,9 @@ public struct LocationData
     public Sprite bulletStraightSprite;
     public Sprite bulletSeekerSprite;
     public Sprite hazardSprite;
+
+    [Header("BG Music")]
+    public AudioClip backgroundMusic;
 }
 
 [CreateAssetMenu(fileName = "Location", menuName = "Game/Environment/Locations/New Location")]

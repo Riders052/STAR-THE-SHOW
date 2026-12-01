@@ -4007,6 +4007,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1323709638}
   - component: {fileID: 1323709639}
+  - component: {fileID: 1323709640}
   m_Layer: 0
   m_Name: MUSIC
   m_TagString: Untagged
@@ -4040,7 +4041,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: -615166673907149788, guid: 1b11ab1b67b76424aa09364fa36df0b1, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 5318165c39a16b94a908bf5f06c50154, type: 3}
+  m_Resource: {fileID: 8300000, guid: 792c4060ad7bc504291780a60333e4a7, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 0.1
   m_Pitch: 1
@@ -4126,6 +4127,20 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &1323709640
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1323709637}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3fc491be0da5c943933810c1171db42, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BackgroundMusicPlayer
+  locationSwitchEventBus: {fileID: 11400000, guid: 7be9b8bf661fa6744b28a9e479e67b87, type: 2}
+  baseVolume: 0.1
 --- !u!1 &1357280590
 GameObject:
   m_ObjectHideFlags: 0
