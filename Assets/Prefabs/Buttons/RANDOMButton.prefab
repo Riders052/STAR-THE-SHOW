@@ -1,0 +1,177 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &6506370701941630211
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2408364971316690659, guid: df566370d485e83489b5aa664a9abb7c, type: 3}
+      propertyPath: m_Name
+      value: LocationSwitchButton Variant
+      objectReference: {fileID: 0}
+    - target: {fileID: 5523072801374621553, guid: df566370d485e83489b5aa664a9abb7c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5523072801374621553, guid: df566370d485e83489b5aa664a9abb7c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -11
+      objectReference: {fileID: 0}
+    - target: {fileID: 5523072801374621553, guid: df566370d485e83489b5aa664a9abb7c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5523072801374621553, guid: df566370d485e83489b5aa664a9abb7c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5523072801374621553, guid: df566370d485e83489b5aa664a9abb7c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5523072801374621553, guid: df566370d485e83489b5aa664a9abb7c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5523072801374621553, guid: df566370d485e83489b5aa664a9abb7c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5523072801374621553, guid: df566370d485e83489b5aa664a9abb7c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5523072801374621553, guid: df566370d485e83489b5aa664a9abb7c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5523072801374621553, guid: df566370d485e83489b5aa664a9abb7c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8351023148572537534, guid: df566370d485e83489b5aa664a9abb7c, type: 3}
+      propertyPath: OnInteraction.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8351023148572537534, guid: df566370d485e83489b5aa664a9abb7c, type: 3}
+      propertyPath: OnInteraction.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8351023148572537534, guid: df566370d485e83489b5aa664a9abb7c, type: 3}
+      propertyPath: OnInteraction.m_PersistentCalls.m_Calls.Array.data[2].m_Mode
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8351023148572537534, guid: df566370d485e83489b5aa664a9abb7c, type: 3}
+      propertyPath: OnInteraction.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 2172852531586608539}
+    - target: {fileID: 8351023148572537534, guid: df566370d485e83489b5aa664a9abb7c, type: 3}
+      propertyPath: OnInteraction.m_PersistentCalls.m_Calls.Array.data[2].m_Target
+      value: 
+      objectReference: {fileID: 2172852531586608539}
+    - target: {fileID: 8351023148572537534, guid: df566370d485e83489b5aa664a9abb7c, type: 3}
+      propertyPath: OnInteraction.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: SwitchToRandomLocation
+      objectReference: {fileID: 0}
+    - target: {fileID: 8351023148572537534, guid: df566370d485e83489b5aa664a9abb7c, type: 3}
+      propertyPath: OnInteraction.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: SetStageBool
+      objectReference: {fileID: 0}
+    - target: {fileID: 8351023148572537534, guid: df566370d485e83489b5aa664a9abb7c, type: 3}
+      propertyPath: OnInteraction.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
+      value: SetStageBool
+      objectReference: {fileID: 0}
+    - target: {fileID: 8351023148572537534, guid: df566370d485e83489b5aa664a9abb7c, type: 3}
+      propertyPath: OnInteraction.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: LocationSwitcher, Game.Locations
+      objectReference: {fileID: 0}
+    - target: {fileID: 8351023148572537534, guid: df566370d485e83489b5aa664a9abb7c, type: 3}
+      propertyPath: OnInteraction.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: LocationSwitcherAnimationController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 8351023148572537534, guid: df566370d485e83489b5aa664a9abb7c, type: 3}
+      propertyPath: OnInteraction.m_PersistentCalls.m_Calls.Array.data[2].m_TargetAssemblyTypeName
+      value: LocationSwitcherAnimationController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 8351023148572537534, guid: df566370d485e83489b5aa664a9abb7c, type: 3}
+      propertyPath: OnInteraction.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_BoolArgument
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8351023148572537534, guid: df566370d485e83489b5aa664a9abb7c, type: 3}
+      propertyPath: OnInteraction.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgument
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8351023148572537534, guid: df566370d485e83489b5aa664a9abb7c, type: 3}
+      propertyPath: OnInteraction.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 9215174398270501786, guid: df566370d485e83489b5aa664a9abb7c, type: 3}
+      propertyPath: Locations.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 9215174398270501786, guid: df566370d485e83489b5aa664a9abb7c, type: 3}
+      propertyPath: 'Locations.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 3dfd8cc3d11cd6b4995cbac79f334098, type: 2}
+    - target: {fileID: 9215174398270501786, guid: df566370d485e83489b5aa664a9abb7c, type: 3}
+      propertyPath: 'Locations.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: a11f8d6f0d9d9664198b1397182065cc, type: 2}
+    - target: {fileID: 9215174398270501786, guid: df566370d485e83489b5aa664a9abb7c, type: 3}
+      propertyPath: 'Locations.Array.data[2]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 72c3f269ec612a24099c69952d54c437, type: 2}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2408364971316690659, guid: df566370d485e83489b5aa664a9abb7c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2204336003582688529}
+    - targetCorrespondingSourceObject: {fileID: 2408364971316690659, guid: df566370d485e83489b5aa664a9abb7c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2172852531586608539}
+  m_SourcePrefab: {fileID: 100100000, guid: df566370d485e83489b5aa664a9abb7c, type: 3}
+--- !u!1 &8874200679228267488 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2408364971316690659, guid: df566370d485e83489b5aa664a9abb7c, type: 3}
+  m_PrefabInstance: {fileID: 6506370701941630211}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &2204336003582688529
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8874200679228267488}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 35b8393aa3243044db32015eb950e539, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &2172852531586608539
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8874200679228267488}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8d2a338f2c552744bbf2eec91d56e30, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocationSwitcherAnimationController
+  animator: {fileID: 0}

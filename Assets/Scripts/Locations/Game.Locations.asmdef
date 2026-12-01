@@ -1,0 +1,18 @@
+{
+    "name": "Game.Locations",
+    "rootNamespace": "",
+    "references": [
+        "GUID:532cb080a189a024dab9c797682ad4b7",
+        "GUID:5a051e5751c81524e92d7d21ed95c3a9",
+        "GUID:6055be8ebefd69e48b49212b09b47b2f"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -17,6 +17,7 @@ public class NextLocationAnimation : MonoBehaviour
     public Location snowLocation;
     public Location fireLocation;
     public Location garageLocation;
+    public Location lobbyLocation;
 
     public UnityEvent OnLocationRevealed;
     public UnityEvent OnStartSpinning;
@@ -28,7 +29,7 @@ public class NextLocationAnimation : MonoBehaviour
 
     public void NextLocation(LocationSwitchEvent locationSwitchEvent)
     {
-        StartCoroutine(NextLocationCoroutine(locationSwitchEvent));
+        if(!locationSwitchEvent.locationData.Equals(lobbyLocation.data)) StartCoroutine(NextLocationCoroutine(locationSwitchEvent));
     }
 
     public void OnEnable()
