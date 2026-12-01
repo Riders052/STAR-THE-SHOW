@@ -13,4 +13,9 @@ public class DestroySelfInSeconds : MonoBehaviour
             destroying = true;
         }
     }
+
+    public void SetSeconds(float seconds)
+    {
+        this.seconds = seconds;
+    }
 }
