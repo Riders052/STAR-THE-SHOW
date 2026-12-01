@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 5860525924043775854}
   - component: {fileID: 3145524215423321767}
   - component: {fileID: 810573085863014762}
+  - component: {fileID: 8732397633315119672}
   m_Layer: 0
   m_Name: Hazard
   m_TagString: Untagged
@@ -31,7 +32,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.3, y: 0.3, z: 0.3}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -86,7 +87,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
-  m_Color: {r: 0.3886792, g: 0, b: 0, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -235,4 +236,19 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 0.49999997
+  m_Radius: 0.15
+--- !u!114 &8732397633315119672
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3526654678105551704}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8628f8e25dd833c42acec8fd02957ab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Environment::AttackSpriteSwitcher
+  gameState: {fileID: 11400000, guid: e58f9c16c01b97249b51f89ad8592c78, type: 2}
+  attackType: 2
+  cycleThroughSpritesheetInSeconds: 1

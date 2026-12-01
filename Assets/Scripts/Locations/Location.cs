@@ -15,9 +15,9 @@ public struct LocationData
     public Sprite stageSprite;
 
     [Header("Attacks")]
-    public Sprite bulletStraightSprite;
-    public Sprite bulletSeekerSprite;
-    public Sprite hazardSprite;
+    public Sprite[] bulletStraightSprite;
+    public Sprite[] bulletSeekerSprite;
+    public Sprite[] hazardSprite;
 
     [Header("BG Music")]
     public AudioClip backgroundMusic;

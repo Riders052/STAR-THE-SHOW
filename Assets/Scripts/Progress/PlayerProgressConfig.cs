@@ -18,4 +18,9 @@ public struct PlayerProgress
 public class PlayerProgressConfig : ScriptableObject
 {
     public PlayerProgress playerProgress;
+
+    public void ResetPhases()
+    {
+        playerProgress.currPhase = 0;
+    }
 }

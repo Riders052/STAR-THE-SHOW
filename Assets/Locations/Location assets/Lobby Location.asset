@@ -21,7 +21,7 @@ MonoBehaviour:
     - {fileID: 1482957438793703598, guid: 6f9f3ba8bf44741448ce7a67868a04de, type: 3}
     locationRevealAnimation: {fileID: 0}
     stageSprite: {fileID: 5875038362160349911, guid: 9d3eabdc513166d4596d534d811c4f76, type: 3}
-    bulletStraightSprite: {fileID: 0}
-    bulletSeekerSprite: {fileID: 0}
-    hazardSprite: {fileID: 0}
+    bulletStraightSprite: []
+    bulletSeekerSprite: []
+    hazardSprite: []
     backgroundMusic: {fileID: 8300000, guid: 5318165c39a16b94a908bf5f06c50154, type: 3}

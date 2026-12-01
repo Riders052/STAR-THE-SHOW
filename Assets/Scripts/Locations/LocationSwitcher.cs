@@ -10,34 +10,40 @@ public class LocationSwitcher : MonoBehaviour
 
     public LocationSwitchEventBus locationSwitchEventBus;
 
-    public UnityEvent OnLocationSwitchComplete;
+    public UnityEvent<LocationSwitchEvent> OnLocationSwitchStarted;
+    public UnityEvent<LocationSwitchEvent> OnLocationSwitchComplete;
 
     public void SwitchLocation(Location location)
     {
-        locationSwitchEventBus.Raise(new LocationSwitchEvent
+        LocationSwitchEvent switchEvent = new LocationSwitchEvent
         {
             locationData = location.data,
             locationSwitchingData = locationSwitchingConfig.data
-        });
+        };
 
-        StartCoroutine(CompleteSwitchInSeconds(locationSwitchingConfig.data.locationSwitchDuration));
+        OnLocationSwitchStarted?.Invoke(switchEvent);
+        locationSwitchEventBus.Raise(switchEvent);
+
+        StartCoroutine(CompleteSwitchInSeconds(locationSwitchingConfig.data.locationSwitchDuration, switchEvent));
     }
 
     public void SwitchToRandomLocation()
     {
-        locationSwitchEventBus.Raise(new LocationSwitchEvent
+        LocationSwitchEvent switchEvent = new LocationSwitchEvent
         {
             locationData = Locations[Random.Range(0, Locations.Length - 1)].data,
             locationSwitchingData = locationSwitchingConfig.data
-        });
+        };
 
-        StartCoroutine(CompleteSwitchInSeconds(locationSwitchingConfig.data.locationSwitchDuration));
+        locationSwitchEventBus.Raise(switchEvent);
+
+        StartCoroutine(CompleteSwitchInSeconds(locationSwitchingConfig.data.locationSwitchDuration, switchEvent));
     }
 
-    IEnumerator CompleteSwitchInSeconds(float seconds)
+    IEnumerator CompleteSwitchInSeconds(float seconds, LocationSwitchEvent locationSwitchEvent)
     {
         yield return new WaitForSeconds(seconds);
 
-        OnLocationSwitchComplete?.Invoke();
+        OnLocationSwitchComplete?.Invoke(locationSwitchEvent);
     }
 }
