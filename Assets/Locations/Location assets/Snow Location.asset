@@ -21,6 +21,20 @@ MonoBehaviour:
     - {fileID: -3572297819306616194, guid: 467566fff4695ad49b7293d763aa7282, type: 3}
     locationRevealAnimation: {fileID: 8687767779018540566, guid: 1def641f77901b842b1899699892816a, type: 3}
     stageSprite: {fileID: 5251734906795025119, guid: 0f44344be8270284497444e85e62ce13, type: 3}
-    bulletStraightSprite: {fileID: -902476859058704138, guid: 3da3f4c522fd76e43970d898087ba835, type: 3}
-    bulletSeekerSprite: {fileID: 4940910081272703402, guid: 1ca96fa6d0da27944883618d5e043e5c, type: 3}
-    hazardSprite: {fileID: -5976078574115042610, guid: 5a8e8e7a94a127f4bb3f82ece731cbed, type: 3}
+    bulletStraightSprite:
+    - {fileID: -902476859058704138, guid: 3da3f4c522fd76e43970d898087ba835, type: 3}
+    - {fileID: 31192199, guid: 3da3f4c522fd76e43970d898087ba835, type: 3}
+    - {fileID: 1510994869, guid: 3da3f4c522fd76e43970d898087ba835, type: 3}
+    - {fileID: 1688785649, guid: 3da3f4c522fd76e43970d898087ba835, type: 3}
+    - {fileID: -2099174088, guid: 3da3f4c522fd76e43970d898087ba835, type: 3}
+    - {fileID: 1690653917, guid: 3da3f4c522fd76e43970d898087ba835, type: 3}
+    - {fileID: -83352579, guid: 3da3f4c522fd76e43970d898087ba835, type: 3}
+    - {fileID: 597818424, guid: 3da3f4c522fd76e43970d898087ba835, type: 3}
+    bulletSeekerSprite:
+    - {fileID: 4940910081272703402, guid: 1ca96fa6d0da27944883618d5e043e5c, type: 3}
+    - {fileID: 848204648, guid: 1ca96fa6d0da27944883618d5e043e5c, type: 3}
+    - {fileID: 825898471, guid: 1ca96fa6d0da27944883618d5e043e5c, type: 3}
+    - {fileID: 492815741, guid: 1ca96fa6d0da27944883618d5e043e5c, type: 3}
+    hazardSprite:
+    - {fileID: -5976078574115042610, guid: 5a8e8e7a94a127f4bb3f82ece731cbed, type: 3}
+    backgroundMusic: {fileID: 8300000, guid: 6d6947040ed777e4ba779a9fd9929e23, type: 3}

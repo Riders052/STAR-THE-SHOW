@@ -6,9 +6,9 @@ public class BulletSpawner : ScriptableObject
     public GameObject Bullet, WarningImage;
 
     public virtual IEnumerator SpawnBullets(Transform transform, Vector2 spawnArea, PhaseSpawner runner, Transform parent, Transform player) { yield return null; }
-    public IEnumerator SpawnBulletWithWarning(Vector2 position, Vector2 velocity, float warnTime, Transform parent, Transform player, float lifetime=0)
+    public IEnumerator SpawnBulletWithWarning(Vector2 position, Vector2 velocity, float warnTime, Transform parent, Transform player, float lifetime=10)
     {
-        AttackContext context = new AttackContext(player, position, velocity, warnTime);
+        AttackContext context = new AttackContext(player, position, velocity, warnTime, lifetime);
 
         GameObject warningObj = Instantiate(WarningImage, parent);
 

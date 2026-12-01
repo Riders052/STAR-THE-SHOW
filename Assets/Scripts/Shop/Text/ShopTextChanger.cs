@@ -9,4 +9,9 @@ public class ShopTextChanger : MonoBehaviour
     {
         tmp_text.text = text;
     }
+
+    public void DebugText(string text)
+    {
+        Debug.Log(text);
+    }
 }

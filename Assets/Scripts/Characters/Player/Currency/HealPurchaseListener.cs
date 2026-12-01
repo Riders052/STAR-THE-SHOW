@@ -1,19 +1,15 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 [RequireComponent(typeof(HealthComponent))]
 public class HealPurchaseListener : MonoBehaviour
 {
-    HealthComponent healthComponent;
     public IntEventBus healPurchasedEventBus;
-
-    void Awake()
-    {
-        healthComponent = GetComponent<HealthComponent>();
-    }
+    public UnityEvent<float> OnHealPurchased;
 
     void Heal(int amount)
     {
-        healthComponent.Heal(amount);
+        OnHealPurchased?.Invoke(amount);
     }
 
     void OnEnable()

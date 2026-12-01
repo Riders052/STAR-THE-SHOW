@@ -5,6 +5,7 @@ public class PlayerAnimationController : MonoBehaviour
 {
     Animator anim;
     public CharacterPhysicsBody body;
+    public float maxWalkingSpeed;
 
     void Awake()
     {
@@ -17,7 +18,7 @@ public class PlayerAnimationController : MonoBehaviour
 
         if (anim.GetBool("moving"))
         {
-            anim.speed = body.physics.locomotionVelocity.velocity.magnitude;
+            anim.speed = Mathf.Min(body.physics.locomotionVelocity.velocity.magnitude, maxWalkingSpeed);
         }
         else
         {

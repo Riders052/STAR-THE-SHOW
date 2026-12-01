@@ -4,6 +4,7 @@ public class CoinSpawner : MonoBehaviour
 {
     [Header("Coin spawn settings")]
     public GameObject Coin;
+    public GameObject CoinParent;
     public int coinsAmount;
     public int coinsPerPhase;
     public int coinsStartPhase;
@@ -15,7 +16,7 @@ public class CoinSpawner : MonoBehaviour
 
         for (int i = 0; i < coinsPerPhase; i++)
         {
-            Instantiate(Coin).transform.position = transform.position + new Vector3(Random.Range(-coinSpawnArea.x / 2, coinSpawnArea.x / 2), Random.Range(-coinSpawnArea.y / 2, coinSpawnArea.y / 2));
+            Instantiate(Coin, CoinParent.transform).transform.position = transform.position + new Vector3(Random.Range(-coinSpawnArea.x / 2, coinSpawnArea.x / 2), Random.Range(-coinSpawnArea.y / 2, coinSpawnArea.y / 2));
         }
     }
 

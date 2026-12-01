@@ -6734,6 +6734,7 @@ GameObject:
   - component: {fileID: 1725496438}
   - component: {fileID: 1725496437}
   - component: {fileID: 1725496440}
+  - component: {fileID: 1725496441}
   m_Layer: 5
   m_Name: MainScreen
   m_TagString: Untagged
@@ -6842,7 +6843,22 @@ MonoBehaviour:
   startMenu: {fileID: 1939234640}
   openCloseManager: {fileID: 1833751379}
   scenesLoaderManager: {fileID: 442181260}
-  cursor: {fileID: 2800000, guid: 816a0d8699df6184b92b7ab83add75c2, type: 3}
+--- !u!114 &1725496441
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1725496435}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01ad61619979ade4694b9f35357d9529, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.UI::CursorDisplay
+  baseCursorTexture: {fileID: 2800000, guid: 816a0d8699df6184b92b7ab83add75c2, type: 3}
+  normalizedHotSpot: {x: 0, y: 0}
+  referenceHeight: 1080
+  baseCursorSizeAtReference: 32
 --- !u!1 &1744288019
 GameObject:
   m_ObjectHideFlags: 0

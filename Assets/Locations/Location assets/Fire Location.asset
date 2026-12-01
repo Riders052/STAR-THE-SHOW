@@ -21,6 +21,25 @@ MonoBehaviour:
     - {fileID: 4499942353746797261, guid: afd61b341e66afa478f41d476080e020, type: 3}
     locationRevealAnimation: {fileID: 8541560853486099374, guid: bf017122be9f83d46af41e7307a866b6, type: 3}
     stageSprite: {fileID: 8334651344603559088, guid: c5d221c9d3b9dde44a06f8bb20f47ac2, type: 3}
-    bulletStraightSprite: {fileID: -1958204829520146152, guid: aab89d891fe47bf4db834760f01ecd09, type: 3}
-    bulletSeekerSprite: {fileID: 9161368033756750581, guid: 20ebb9b7c2a919d4bae42389dc948980, type: 3}
-    hazardSprite: {fileID: -9084368386751432261, guid: a119274f4c7da1648936d02b4476ba63, type: 3}
+    bulletStraightSprite:
+    - {fileID: -1958204829520146152, guid: aab89d891fe47bf4db834760f01ecd09, type: 3}
+    - {fileID: 593013555, guid: aab89d891fe47bf4db834760f01ecd09, type: 3}
+    - {fileID: 1553974955, guid: aab89d891fe47bf4db834760f01ecd09, type: 3}
+    - {fileID: 1341831148, guid: aab89d891fe47bf4db834760f01ecd09, type: 3}
+    bulletSeekerSprite:
+    - {fileID: 9161368033756750581, guid: 20ebb9b7c2a919d4bae42389dc948980, type: 3}
+    - {fileID: -1682087889, guid: 20ebb9b7c2a919d4bae42389dc948980, type: 3}
+    - {fileID: 176864189, guid: 20ebb9b7c2a919d4bae42389dc948980, type: 3}
+    - {fileID: -2048940449, guid: 20ebb9b7c2a919d4bae42389dc948980, type: 3}
+    hazardSprite:
+    - {fileID: -9084368386751432261, guid: a119274f4c7da1648936d02b4476ba63, type: 3}
+    - {fileID: -7782907408999823614, guid: a119274f4c7da1648936d02b4476ba63, type: 3}
+    - {fileID: 5415456814838123048, guid: a119274f4c7da1648936d02b4476ba63, type: 3}
+    - {fileID: 7452456787985977224, guid: a119274f4c7da1648936d02b4476ba63, type: 3}
+    - {fileID: -7765559755629411454, guid: a119274f4c7da1648936d02b4476ba63, type: 3}
+    - {fileID: 3694168030425964613, guid: a119274f4c7da1648936d02b4476ba63, type: 3}
+    - {fileID: 4563797082586168860, guid: a119274f4c7da1648936d02b4476ba63, type: 3}
+    - {fileID: -6754451974758762233, guid: a119274f4c7da1648936d02b4476ba63, type: 3}
+    - {fileID: -1346429645, guid: a119274f4c7da1648936d02b4476ba63, type: 3}
+    - {fileID: 2015772442, guid: a119274f4c7da1648936d02b4476ba63, type: 3}
+    backgroundMusic: {fileID: 8300000, guid: 23b50b0ef58724e4fb8f45f176ddf8a9, type: 3}
