@@ -1,22 +1,24 @@
 using System.Collections;
+using JetBrains.Annotations;
 using UnityEngine;
+using UnityEngine.Events;
 
 [RequireComponent(typeof(SpriteRenderer))]
 public class Vanisher : MonoBehaviour
 {
     SpriteRenderer spriteRenderer;
+    public UnityEvent OnFullVanished;
 
     void Awake()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
-    public void VanishInSeconds(float seconds)
+    public void Vanish(float seconds)
     {
-        StartCoroutine(Vanish(seconds));
+        StartCoroutine(VanishCoroutine(seconds));
     }
-
-    IEnumerator Vanish(float seconds)
+    IEnumerator VanishCoroutine(float seconds)
     {
         float t = 1;
         while (t > 0)
@@ -32,6 +34,6 @@ public class Vanisher : MonoBehaviour
             yield return new WaitForEndOfFrame();
         }
 
-        Destroy(gameObject);
+        OnFullVanished?.Invoke();
     }
 }
