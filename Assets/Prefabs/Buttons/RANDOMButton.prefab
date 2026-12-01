@@ -10,7 +10,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2408364971316690659, guid: df566370d485e83489b5aa664a9abb7c, type: 3}
       propertyPath: m_Name
-      value: LocationSwitchButton Variant
+      value: RANDOMButton
       objectReference: {fileID: 0}
     - target: {fileID: 5523072801374621553, guid: df566370d485e83489b5aa664a9abb7c, type: 3}
       propertyPath: m_LocalPosition.x
@@ -30,15 +30,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5523072801374621553, guid: df566370d485e83489b5aa664a9abb7c, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5523072801374621553, guid: df566370d485e83489b5aa664a9abb7c, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5523072801374621553, guid: df566370d485e83489b5aa664a9abb7c, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5523072801374621553, guid: df566370d485e83489b5aa664a9abb7c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -54,7 +54,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8351023148572537534, guid: df566370d485e83489b5aa664a9abb7c, type: 3}
       propertyPath: OnInteraction.m_PersistentCalls.m_Calls.Array.size
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 8351023148572537534, guid: df566370d485e83489b5aa664a9abb7c, type: 3}
       propertyPath: OnInteraction.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
@@ -71,7 +71,7 @@ PrefabInstance:
     - target: {fileID: 8351023148572537534, guid: df566370d485e83489b5aa664a9abb7c, type: 3}
       propertyPath: OnInteraction.m_PersistentCalls.m_Calls.Array.data[2].m_Target
       value: 
-      objectReference: {fileID: 2172852531586608539}
+      objectReference: {fileID: 0}
     - target: {fileID: 8351023148572537534, guid: df566370d485e83489b5aa664a9abb7c, type: 3}
       propertyPath: OnInteraction.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: SwitchToRandomLocation
@@ -82,7 +82,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8351023148572537534, guid: df566370d485e83489b5aa664a9abb7c, type: 3}
       propertyPath: OnInteraction.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
-      value: SetStageBool
+      value: SetActive
       objectReference: {fileID: 0}
     - target: {fileID: 8351023148572537534, guid: df566370d485e83489b5aa664a9abb7c, type: 3}
       propertyPath: OnInteraction.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
@@ -94,7 +94,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8351023148572537534, guid: df566370d485e83489b5aa664a9abb7c, type: 3}
       propertyPath: OnInteraction.m_PersistentCalls.m_Calls.Array.data[2].m_TargetAssemblyTypeName
-      value: LocationSwitcherAnimationController, Assembly-CSharp
+      value: UnityEngine.GameObject, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 8351023148572537534, guid: df566370d485e83489b5aa664a9abb7c, type: 3}
       propertyPath: OnInteraction.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_BoolArgument

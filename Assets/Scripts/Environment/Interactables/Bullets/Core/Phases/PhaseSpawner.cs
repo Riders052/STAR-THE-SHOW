@@ -25,11 +25,11 @@ public class PhaseSpawner : MonoBehaviour
 
     public UnityEvent<int> OnPhaseStarted;
     public UnityEvent<int> OnPhaseCompleted;
-    public UnityEvent<int> OnPhaseInterrupted;
+    public UnityEvent OnPhaseInterrupted;
 
     public void InvokeStart(int phase) { OnPhaseStarted?.Invoke(phase); }
     public void InvokeEnd(int phase) { OnPhaseCompleted?.Invoke(phase); }
-    public void InvokeInterrupt(int phase) { OnPhaseInterrupted?.Invoke(phase); }
+    public void InvokeInterrupt() { OnPhaseInterrupted?.Invoke(); }
 
     void OnEnable()
     {
@@ -45,8 +45,7 @@ public class PhaseSpawner : MonoBehaviour
         phaseInterruptedEventBus.Unsubscribe(InvokeInterrupt);
     }
 
-
-    void Start()
+    public void StartPhases()
     {
         StartCoroutine(PhasesCoroutine());
     }
