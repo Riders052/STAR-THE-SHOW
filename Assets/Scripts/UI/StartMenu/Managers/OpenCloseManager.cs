@@ -14,6 +14,8 @@ public class OpenCloseManager : MonoBehaviour
     [SerializeField] GameObject menuEventSystem, scenesLoaderManager, menuGlobalLight;
     [SerializeField] GameObject startMenu;
 
+    [SerializeField] Introduction intro;
+
     private float darkTime = 1f;
 
     public IEnumerator OpenCloseSettings(GameObject link1, GameObject link2, Color newColor)
@@ -32,6 +34,8 @@ public class OpenCloseManager : MonoBehaviour
     {
         yield return StartCoroutine(Dark());
 
+        yield return StartCoroutine(intro.Intro());
+
         menuEventSystem.SetActive(false);
         menuGlobalLight.SetActive(false);
 
@@ -44,6 +48,7 @@ public class OpenCloseManager : MonoBehaviour
         yield return null; 
 
         startMenu.SetActive(false);
+
         Time.timeScale = 1f;
         yield return StartCoroutine(StopDark());
         
