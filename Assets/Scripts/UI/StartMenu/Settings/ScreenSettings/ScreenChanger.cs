@@ -20,7 +20,7 @@ public class ScreenChanger : MonoBehaviour
 
     private void FullScreen()
     {
-        Screen.fullScreenMode = FullScreenMode.FullScreenWindow;
+        Screen.SetResolution(1920, 1080, FullScreenMode.ExclusiveFullScreen);
         settingsConfigHolder.settingsConfig.isFullScreen = true;
         
         screenMode.text = "П-Э";
@@ -28,7 +28,7 @@ public class ScreenChanger : MonoBehaviour
 
     private void Window()
     {
-        Screen.fullScreenMode = FullScreenMode.Windowed;
+                Screen.SetResolution(1920, 1080, FullScreenMode.Windowed);
         settingsConfigHolder.settingsConfig.isFullScreen = false;
 
         screenMode.text = "В окне";

@@ -8,21 +8,16 @@ public class Introduction : MonoBehaviour
 
     private float introTime = 2f;
 
-    void Start()
+    public IEnumerator Intro() 
     {
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
-        StartCoroutine(Intro());
-    }
 
-    private IEnumerator Intro() 
-    {
         canvasGroup.interactable = false;
 
         yield return StartCoroutine(OpenIntro());
         yield return new WaitForSeconds(5f);
         yield return StartCoroutine(CloseIntro());
-        yield return StartCoroutine(openCloseManager.StopDark());
 
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;

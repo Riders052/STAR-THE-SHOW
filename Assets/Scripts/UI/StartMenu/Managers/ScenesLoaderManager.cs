@@ -57,6 +57,8 @@ public class ScenesLoaderManager : MonoBehaviour
             yield return null;
         }
 
+        Debug.Log("Done");
+
         isLoad = false;
     }
 
