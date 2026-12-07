@@ -13,6 +13,8 @@ public class MainScreen : MonoBehaviour
 
     void Start()
     {
+        Screen.SetResolution(1920, 1080, FullScreenMode.Windowed);
+
         if (ColorUtility.TryParseHtmlString("#f39120", out Color color))
         {
             settingsColor = color;
