@@ -64,12 +64,17 @@ public class OpenCloseManager : MonoBehaviour
 
         yield return StartCoroutine(scenesLoaderManager.GetComponent<ScenesLoaderManager>().UploadScene(sceneName));
 
-        Cursor.visible = true;
+        Debug.Log(Cursor.visible);
 
         menuEventSystem.SetActive(true);
         menuGlobalLight.SetActive(true);
 
         startMenu.SetActive(true);
+        
+        Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.None;
+
+        Debug.Log(Cursor.visible);
 
         yield return StartCoroutine(StopDark());
     }
